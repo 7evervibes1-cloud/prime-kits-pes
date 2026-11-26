@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080f">
+<meta name="description" content="Prime Kits PES — free concept football kit designs for PES and eFootball fans. Browse 31 editable kit mockups across 7 leagues and download SVG, PNG or a full ZIP pack.">
+<meta property="og:title" content="Prime Kits PES | Free Football Kit Concepts">
+<meta property="og:description" content="31 editable football kit concepts. Search, filter and download free SVG / PNG / ZIP packs.">
+<meta property="og:type" content="website">
+<title>Prime Kits PES | Free Football Kit Concepts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1424'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='17' font-weight='700' fill='%23ff2a4a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05080f;--bg-2:#070d18;
+  --panel:#0b1424;--panel-2:#0e1a2f;--panel-3:#111f38;
+  --line:#1b2f4f;--line-2:#28456f;
+  --ink:#f2f6ff;--muted:#9db0cd;--muted-2:#7d90ad;
+  --red:#ff2a4a;--red-2:#e0102f;--blue:#4b9bff;--blue-2:#0a63e8;--gold:#f5c96a;--green:#3ddc97;
+  --r:16px;--max:1220px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 78% -10%,rgba(18,58,107,.95) 0%,transparent 58%),
+    radial-gradient(900px 520px at 4% 4%,rgba(74,10,28,.55) 0%,transparent 55%);
+  background-attachment:fixed;
+  font-family:"Segoe UI Variable","Segoe UI",Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:rgba(255,42,74,.35)}
+:focus-visible{outline:2px solid #7fb2ff;outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--max),100% - 44px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px 16px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(5,8,15,.78);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid rgba(40,69,111,.6)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand .crown{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,#172742,#0a1424);border:1px solid #29456e;color:var(--gold);font-size:19px;line-height:1}
+.brand .name{font-weight:900;font-size:20px;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.brand .name span{color:var(--red)}
+.brand small{display:block;font-size:8px;letter-spacing:.3em;color:var(--muted-2);font-weight:800;margin-top:5px}
+.links{display:flex;gap:2px}
+.links a{padding:9px 13px;border-radius:9px;font-size:13.5px;font-weight:600;color:#cdd9ec;transition:.15s}
+.links a:hover,.links a:focus-visible{background:#101c31;color:#fff}
+.head-actions{display:flex;align-items:center;gap:9px}
+.menu{display:none;width:42px;height:42px;border-radius:10px;border:1px solid #29456e;background:#0a1525;color:#e6eefb;cursor:pointer}
+.menu span{display:block;width:17px;height:2px;background:currentColor;margin:3.5px auto;border-radius:2px;transition:.2s}
+.menu[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.menu[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:11px;font-weight:800;font-size:13.5px;letter-spacing:.01em;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;text-align:center}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(100deg,#e91538,#ff3352);color:#fff;box-shadow:0 10px 26px rgba(233,21,56,.3)}
+.btn-primary:hover{box-shadow:0 14px 32px rgba(233,21,56,.42)}
+.btn-ghost{background:#101c31;border-color:#2c4872;color:#e6eefb}
+.btn-ghost:hover{border-color:#4173b8;background:#142441}
+.btn-sm{padding:10px 14px;font-size:12.5px;border-radius:9px}
+.btn .ico{font-size:15px;line-height:1}
+
+/* hero */
+section{scroll-margin-top:92px}
+#faq{scroll-margin-top:100px}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;padding:58px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border-radius:999px;border:1px solid #2a4a78;background:#0a1729;font-size:10.5px;letter-spacing:.18em;font-weight:800;color:#a9c7ff}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(61,220,151,.18);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(61,220,151,0)}}
+.hero h1{font-size:clamp(43px,5.6vw,74px);line-height:.95;margin:18px 0 14px;letter-spacing:-.04em;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--red);text-shadow:0 0 40px rgba(255,42,74,.35)}
+.lede{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:52ch;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.04em;color:#b9cbe6;background:#0b1728;border:1px solid #233d63;border-radius:999px;padding:6px 11px}
+.hero-art{position:relative;height:436px;display:grid;place-items:center;isolation:isolate}
+.hero-art::before{content:"";position:absolute;inset:-6% 0 0;background:radial-gradient(circle at 50% 58%,rgba(35,120,255,.36),transparent 62%);filter:blur(14px);z-index:0}
+.field{position:absolute;inset:8% 0 0;border-radius:26px;overflow:hidden;border:1px solid #24456f;
+  background:radial-gradient(ellipse at 50% 82%,#17604a 0%,#0d3a41 32%,#0a2236 60%,#050d18 100%);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.85),0 30px 70px rgba(0,0,0,.6);z-index:0}
+.field::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.04) 39px 40px),linear-gradient(180deg,rgba(255,255,255,.09),transparent 42%)}
+.field::after{content:"";position:absolute;left:50%;bottom:-24%;width:74%;aspect-ratio:1;transform:translateX(-50%);border:2px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.02)}
+.hero-figure{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.hs{position:absolute;filter:drop-shadow(0 26px 26px rgba(0,0,0,.55));transform-origin:50% 92%}
+.hs svg{display:block;width:100%;height:auto}
+.hs-1{width:208px;transform:translate(-96px,4px) rotate(-9deg);z-index:1}
+.hs-2{width:250px;transform:translateY(-10px);z-index:3;animation:bob 7s ease-in-out infinite}
+.hs-3{width:204px;transform:translate(96px,8px) rotate(9deg);z-index:2}
+@keyframes bob{50%{translate:0 -10px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px auto 0}
+.stat{background:linear-gradient(160deg,#0d1a2e,#0a1322);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.stat b{display:block;font-size:23px;letter-spacing:-.02em;line-height:1.15}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* section head */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:62px 0 18px}
+.section-head h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin:0;font-weight:900}
+.section-sub{color:var(--muted);margin:8px 0 0;font-size:13.5px}
+
+/* toolbar */
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:linear-gradient(160deg,rgba(13,26,46,.92),rgba(8,16,30,.92));border:1px solid var(--line);border-radius:18px;padding:15px}
+.toolbar-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;min-width:0}
+.search{flex:1 1 250px;position:relative;display:flex;align-items:center}
+.search svg{position:absolute;left:13px;color:#6f88ab;pointer-events:none}
+.search input{width:100%;padding:12px 40px 12px 40px;border-radius:10px;border:1px solid #243f68;background:#070f1d;color:var(--ink);font-size:14px;outline:none;transition:.15s}
+.search input::placeholder{color:#6c81a1}
+.search input:focus{border-color:#3d7fd6;box-shadow:0 0 0 3px rgba(61,127,214,.16)}
+.clear-q{position:absolute;right:7px;width:28px;height:28px;border:0;border-radius:7px;background:#14233c;color:#b9cbe6;cursor:pointer;display:none;place-items:center;font-size:14px}
+.search.has-value .clear-q{display:grid}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid #243f68;background:#0a1526;color:#cfdcf0;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.16s;white-space:nowrap}
+.chip:hover{border-color:#3d6ba8;color:#fff}
+.chip[aria-pressed="true"]{background:linear-gradient(100deg,#e91538,#ff3352);border-color:#ff5c74;color:#fff;box-shadow:0 6px 18px rgba(233,21,56,.28)}
+.chip .n{opacity:.7;font-weight:600;margin-left:4px;font-size:11px}
+.results{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 2px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.link-btn{background:none;border:0;color:#8fb6ec;font-size:12.5px;font-weight:800;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:#bfd8ff}
+
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#0e1a2d,#080f1c);border:1px solid #1d3355;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-4px);border-color:#31578a;box-shadow:0 24px 44px -24px #000}
+.thumb-wrap{position:relative;background:radial-gradient(circle at 50% 42%,#274667 0%,#101d33 56%,#0a1220 100%)}
+.thumb{display:block;width:100%;padding:14px 12px 8px;border:0;background:none;cursor:pointer}
+.thumb svg{display:block;width:100%;height:auto;max-height:236px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45));transition:transform .28s ease}
+.card:hover .thumb svg{transform:scale(1.045) translateY(-3px)}
+.badge{position:absolute;top:9px;left:10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#dbe8fb;background:rgba(6,12,22,.72);border:1px solid #2c4a72;border-radius:999px;padding:4px 9px;backdrop-filter:blur(4px)}
+.fav{position:absolute;top:7px;right:8px;width:33px;height:33px;border-radius:50%;background:rgba(6,12,22,.75);border:1px solid #2a4468;color:#93a9c8;display:grid;place-items:center;cursor:pointer;transition:.16s;font-size:15px;line-height:1}
+.fav:hover{color:#ff8ba0;border-color:#a33}
+.fav[aria-pressed="true"]{color:#ff5470;border-color:#ff5470;background:rgba(255,84,112,.14)}
+.quick{position:absolute;right:9px;bottom:9px;width:36px;height:36px;border-radius:50%;background:#0b1728;border:1px solid #2a4468;color:#cfe0fb;display:grid;place-items:center;cursor:pointer;transition:.18s;z-index:2}
+.quick:hover{background:#e91538;border-color:#e91538;color:#fff;transform:translateY(-1px)}
+.card-body{padding:12px 14px 14px;border-top:1px solid #142440;display:flex;flex-direction:column;flex:1;gap:3px}
+.card-body h3{font-size:14.5px;margin:0;letter-spacing:-.01em;font-weight:800;line-height:1.3}
+.meta{font-size:11.5px;color:var(--muted-2);margin:0 0 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card-actions{margin-top:auto;display:flex;gap:7px}
+.card-actions .btn{flex:1;padding:9px 10px;font-size:12px;border-radius:8px}
+.empty{grid-column:1/-1;border:1px dashed #2c4a76;border-radius:16px;padding:52px 20px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:#e7efff;font-size:17px;margin-bottom:6px}
+.empty .btn{margin-top:14px}
+
+/* support */
+.support{margin-top:64px}
+.support-card{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 26px;border-radius:20px;border:1px solid #2c3f63;
+  background:linear-gradient(110deg,#220a14,#0b1a30 55%,#0a1626);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.support-card .yt{width:56px;height:56px;border-radius:16px;background:linear-gradient(150deg,#ff2a4a,#b30c26);display:grid;place-items:center;font-size:22px;color:#fff;flex:0 0 auto;box-shadow:0 12px 28px rgba(255,42,74,.35)}
+.support-copy{flex:1 1 320px}
+.support-copy h2{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+.support-copy p{margin:0;color:var(--muted);font-size:13.5px;max-width:64ch;line-height:1.6}
+
+/* guide */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.step{background:#0b1526;border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step .n{width:26px;height:26px;border-radius:8px;background:#122a4a;border:1px solid #2c4f7e;color:#9fc4ff;display:grid;place-items:center;font-size:12px;font-weight:900;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:14.5px}
+.step p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.faqs{margin-top:18px;display:grid;gap:9px}
+details.faq{border:1px solid var(--line);border-radius:12px;background:#0a1424;overflow:hidden}
+details.faq summary{padding:14px 16px;cursor:pointer;font-weight:700;font-size:13.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--blue);font-size:18px;font-weight:700;line-height:1}
+details.faq[open] summary::after{content:"\2013"}
+details.faq[open] summary{color:#fff}
+details.faq p{margin:0 16px 15px;color:var(--muted);font-size:13px;line-height:1.65}
+details.faq a{color:#8fb6ec;text-decoration:underline;text-underline-offset:2px}
+
+/* footer */
+.site-foot{margin-top:66px;border-top:1px solid var(--line);background:#04070d;padding:38px 0 26px;color:var(--muted);font-size:13px}
+.foot-grid{display:grid;grid-template-columns:1.5fr .7fr .7fr;gap:26px}
+.foot-grid h4{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8299b8}
+.foot-grid a{display:block;padding:4px 0;font-size:12.5px;color:#b6c6dd}
+.foot-grid a:hover{color:#fff}
+.foot-grid a.brand{display:flex;align-items:center;gap:11px;padding:0;margin-bottom:12px;color:inherit}
+.foot-grid a.brand:hover{color:inherit}
+.foot-brand .brand{margin-bottom:10px}
+.legal{margin-top:24px;padding-top:18px;border-top:1px solid #16263f;font-size:11px;line-height:1.7;color:#71849f;max-width:105ch}
+.legal b{color:#9fb0cc}
+
+/* dialog */
+dialog.kit{border:0;padding:0;border-radius:20px;background:linear-gradient(180deg,#0e1a2d,#070d18);color:var(--ink);width:min(1000px,calc(100% - 26px));max-height:calc(100dvh - 32px);box-shadow:0 40px 120px rgba(0,0,0,.8);border:1px solid #274366;overflow:hidden}
+dialog.kit::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(6px)}
+.dialog-grid{display:grid;grid-template-columns:.92fr 1.08fr;max-height:calc(100dvh - 32px)}
+.dialog-art{position:relative;background:radial-gradient(circle at 50% 42%,#2a4a6f,#0b1526 68%);display:grid;place-items:center;padding:22px;border-right:1px solid #1d3355;min-height:280px}
+.dialog-art svg{width:100%;height:auto;max-height:min(560px,calc(100dvh - 96px));filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.dialog-info{padding:26px 26px 24px;overflow:auto}
+.close{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid #31517c;background:rgba(6,12,22,.8);color:#dbe8fb;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.close:hover{background:#e91538;border-color:#e91538;color:#fff}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2c4a72;background:#0c1a2c;color:#b9cbe6;border-radius:999px;padding:4px 10px}
+.pill.red{border-color:#7a2434;background:#220b12;color:#ffb3c1}
+.dialog-info h2{font-size:clamp(22px,3vw,30px);margin:12px 0 4px;letter-spacing:-.03em;line-height:1.1}
+.dialog-sub{color:var(--muted);font-size:13px;margin:0}
+.dialog-desc{color:#c4d2e6;font-size:13.5px;line-height:1.65;margin:14px 0}
+.swatches{display:flex;gap:8px;margin:14px 0 4px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.22);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.sw-lab{font-size:11px;color:var(--muted-2);margin-top:8px;letter-spacing:.02em}
+.dl-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8299b8;margin:20px 0 8px;font-weight:800}
+.includes{color:var(--muted);font-size:12.5px;padding-left:18px;margin:0;line-height:1.9}
+.dl-actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.dl-actions .btn{padding:11px 14px;font-size:12.5px}
+.copy{background:none;border:0;color:#8fb6ec;font-weight:800;font-size:12px;cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.fine{font-size:11.5px;color:#7e93b2;line-height:1.6;margin:14px 0 0;border-top:1px solid #1b2f4f;padding-top:12px}
+
+/* toasts */
+.toasts{position:fixed;z-index:200;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100% - 24px)}
+.toast{background:#101d33;border:1px solid #2c4c7a;color:#e7efff;padding:11px 17px;border-radius:10px;font-size:12.5px;font-weight:600;box-shadow:0 18px 40px rgba(0,0,0,.6);animation:toastIn .25s ease both;transition:opacity .25s,transform .25s;text-align:center}
+.toast.ok{border-color:#2f7d5c;background:#0c2419}
+.toast.err{border-color:#8a2f45;background:#250b12}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.lock{overflow:hidden}
+.noscript{background:#3a0d16;border:1px solid #a33;padding:14px;border-radius:10px;margin:20px auto;max-width:800px;text-align:center}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:40px}
+  .hero-art{height:400px;max-width:560px;margin-inline:auto;width:100%}
+  .hero .lede{max-width:62ch}
+  .dialog-grid{grid-template-columns:1fr;max-height:calc(100dvh - 20px);overflow:auto}
+  .dialog-art{border-right:0;border-bottom:1px solid #1d3355;padding:16px}
+  .dialog-art svg{max-height:34vh}
+  .dialog-info{overflow:visible;padding:20px 20px 24px}
+  dialog.kit{max-height:calc(100dvh - 20px)}
+  .steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:22px}
+}
+@media (max-width:860px){
+  .links{display:none;position:absolute;top:74px;left:0;right:0;background:#060b15;border-bottom:1px solid #243d63;padding:10px 18px 16px;flex-direction:column;gap:2px;box-shadow:0 24px 40px rgba(0,0,0,.55)}
+  .links.open{display:flex}
+  .links a{padding:12px 10px;font-size:14px}
+  .menu{display:block}
+  .head-actions .btn{display:none}
+  .section-head{margin-top:48px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+  .thumb{padding:10px 8px 4px}
+  .card-body{padding:10px 11px 12px}
+  .card-body h3{font-size:13.5px}
+  .card-actions .btn{padding:8px 6px;font-size:11.5px}
+  .meta{font-size:10.5px;margin-bottom:8px}
+  .hero-tags{display:none}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  .toolbar{padding:11px;gap:9px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 5px;max-width:100%;scroll-snap-type:x proximity;gap:6px;
+    -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;scroll-snap-align:start;padding:8px 10px;font-size:11px}
+  #typeChips .chip{padding:8px 9px}
+  .chip .n{display:none}
+  #leagueChips{flex:1 1 100%}
+  #typeChips{flex:1 1 auto;min-width:0}
+  #favChip{flex:0 0 auto;border-radius:999px}
+  .hero{padding:34px 0 20px}
+  .hero h1{font-size:clamp(38px,12vw,52px)}
+  .hero-art{height:330px}
+  .hs-1{width:150px;transform:translate(-70px,6px) rotate(-9deg)}
+  .hs-2{width:184px}
+  .hs-3{width:148px;transform:translate(70px,10px) rotate(9deg)}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat b{font-size:20px}
+  .support-card{padding:20px}
+  .support-card .yt{width:46px;height:46px;border-radius:13px;font-size:18px}
+  .foot-grid{grid-template-columns:1fr}
+  .results{margin:13px 0}
+  .dialog-art svg{max-height:30vh}
+  .toasts{bottom:14px}
+}
+@media (max-width:420px){
+  .grid{gap:9px}
+  .card-actions{gap:5px}
+  .card-actions .btn{font-size:11px}
+  .badge{font-size:9px;padding:3px 7px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#kits">Skip to kits</a>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Prime Kits PES home">
+      <span class="crown" aria-hidden="true">&#9819;</span>
+      <span>
+        <span class="name">PRIME KITS <span>PES</span></span>
+        <small>FOOTBALL KIT CONCEPTS</small>
+      </span>
+    </a>
+    <nav class="links" id="primary-nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#kits">Kits</a>
+      <a href="#support">Support</a>
+      <a href="#guide">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-ghost btn-sm" href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener"><span class="ico">&#9654;</span> MATCH FORGE</a>
+      <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-labelledby="heroTitle">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> SEASON 2026/27 &middot; FREE DOWNLOADS</span>
+      <h1 id="heroTitle">PRIME KITS <em>PES</em></h1>
+      <p class="lede">Hand-built football kit concepts for your favourite clubs and national teams. Pick a design, open the detail view, and download editable SVG and high-resolution PNG files &mdash; no sign-in, no paywall.</p>
+      <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn btn-primary" href="#kits">EXPLORE KITS &#8595;</a>
+        <a class="btn btn-ghost" href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener"><span class="ico">&#9654;</span> SUBSCRIBE ON YOUTUBE</a>
+      </div>
+      <div class="hero-tags" aria-hidden="true">
+        <span class="tag">LA LIGA</span><span class="tag">PREMIER LEAGUE</span><span class="tag">SERIE A</span><span class="tag">BUNDESLIGA</span><span class="tag">LIGUE 1</span><span class="tag">NATIONAL TEAMS</span><span class="tag">BOTOLA PRO</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="field"></div>
+      <div class="hero-figure">
+        <div class="hs hs-1" data-hero-kit="barcelona-home"></div>
+        <div class="hs hs-2" data-hero-kit="real-madrid-home"></div>
+        <div class="hs hs-3" data-hero-kit="psg-home"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap stats" aria-label="Collection stats">
+    <div class="stat"><b id="statKits">31</b><span>Kit designs</span></div>
+    <div class="stat"><b id="statLeagues">7</b><span>Leagues &amp; collections</span></div>
+    <div class="stat"><b>SVG + PNG</b><span>Editable files</span></div>
+    <div class="stat"><b>Free</b><span>No sign-in required</span></div>
+  </section>
+
+  <section class="wrap" id="kits" aria-labelledby="kitsTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="kitsTitle">Browse the collection</h2>
+        <p class="section-sub">Search by club, filter by league or kit type, then open a kit to download it.</p>
+      </div>
+    </div>
+
+    <div class="toolbar" role="search">
+      <div class="toolbar-row">
+        <label class="search" id="searchWrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="q" type="search" placeholder="Search Barcelona, stripes, national&hellip;" autocomplete="off" aria-label="Search kits">
+          <button class="clear-q" id="clearQ" type="button" aria-label="Clear search">&times;</button>
+        </label>
+        <div class="chips" id="leagueChips" role="group" aria-label="Filter by league"></div>
+      </div>
+      <div class="toolbar-row">
+        <div class="chips" id="typeChips" role="group" aria-label="Filter by kit type"></div>
+        <button class="chip" id="favChip" type="button" aria-pressed="false" aria-label="Show saved kits">&#9829; Saved <span class="n" id="favCount">0</span></button>
+      </div>
+    </div>
+
+    <div class="results">
+      <span id="resultCount" aria-live="polite">31 kits</span>
+      <div style="display:flex;gap:16px;align-items:center">
+        <button class="link-btn" id="downloadAll" type="button">Download all SVGs</button>
+        <button class="link-btn" id="reset" type="button">Reset filters</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap support" id="support" aria-labelledby="supportTitle">
+    <div class="support-card">
+      <span class="yt" aria-hidden="true">&#9654;</span>
+      <div class="support-copy">
+        <h2 id="supportTitle">Built by MATCH FORGE</h2>
+        <p>Every download here is free and needs no subscription check &mdash; those fake &ldquo;verify your subscription&rdquo; buttons are gone. If these designs help your channel, subscribing is the best way to say thanks.</p>
+      </div>
+      <a class="btn btn-primary" href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">&#9654; Subscribe on YouTube</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="guide" aria-labelledby="guideTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="guideTitle">How to use a kit</h2>
+        <p class="section-sub">From download to editable artwork in three steps.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Pick a kit</h3><p>Use the search and filters, then open a kit to preview the full design and its colour palette.</p></div>
+      <div class="step"><span class="n">2</span><h3>Download the ZIP</h3><p>You get a scalable SVG, a transparent 1200&times;1320 PNG and a README with usage notes.</p></div>
+      <div class="step"><span class="n">3</span><h3>Edit or import</h3><p>Open the SVG in any vector editor to change colours and details, then use it as a reference for your game texture.</p></div>
+    </div>
+
+    <div class="faqs" id="faq">
+      <details class="faq" open>
+        <summary>Are these real PES / eFootball kit files?</summary>
+        <p>No. These are concept mockups: a front-view SVG and PNG of each shirt. They are not UV-mapped game textures, so they will not drop straight into a PES 2021 or eFootball kit folder. Use them as the design reference, then rebuild the artwork on a 1024&times;1024 or 2048&times;2048 kit layout with your kit tool and test it with your exact game version and patch.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I edit the colours and add my own sponsor?</summary>
+        <p>Yes. The SVG is plain vector artwork with no locked layers. Open it in Inkscape, Illustrator, Figma or Affinity Designer and change fills, collar shapes or add sponsor text.</p>
+      </details>
+      <details class="faq">
+        <summary>Is it really free? What is the catch?</summary>
+        <p>It is free and there is no catch. No account, no email, no subscription verification, no short-link redirects. Files are generated locally in your browser, so nothing is uploaded anywhere.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I use the kits commercially?</summary>
+        <p>No. The artwork is for personal use and portfolio/reference purposes. Club names, colours and real-world marks belong to their owners. Do not resell the files or publish them as your own pack. See the disclaimer in the footer.</p>
+      </details>
+      <details class="faq">
+        <summary>Why did the old &ldquo;check subscription&rdquo; button disappear?</summary>
+        <p>It could never actually verify a subscription &mdash; that needs Google OAuth plus the YouTube Data API on a server. Instead of pretending, downloads are simply unlocked for everyone, and the channel is promoted honestly.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Prime Kits PES home">
+          <span class="crown" aria-hidden="true">&#9819;</span>
+          <span><span class="name">PRIME KITS <span>PES</span></span><small>FOOTBALL KIT CONCEPTS</small></span>
+        </a>
+        <p style="margin:0;color:#8fa3c0;font-size:12.5px;max-width:38ch">Independent football kit concepts, made for fun and for the PES editing community.</p>
+      </div>
+      <div>
+        <h4>Browse</h4>
+        <a href="#kits" data-league-link="all">All kits</a>
+        <a href="#kits" data-league-link="national">National teams</a>
+        <a href="#guide">Download guide</a>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <a href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">YouTube &middot; MATCH FORGE</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">Support the project</a>
+      </div>
+    </div>
+    <p class="legal"><b>Disclaimer:</b> Prime Kits PES is an unofficial fan project. It is not affiliated with, endorsed by, sponsored by or licensed by any football club, league, federation, kit manufacturer or game publisher. Club and team names are used only to describe the colour concepts. All artwork is original concept work generated for this site and is provided for personal, non-commercial use. Game-ready textures must be created and tested by you with legally obtained tools and assets. &copy; 2026 Prime Kits PES &middot; Season 2026/27.</p>
+  </div>
+</footer>
+
+<dialog class="kit" id="kitDialog" aria-labelledby="dlTitle">
+  <div class="dialog-grid">
+    <div class="dialog-art" id="dialogArt">
+      <button class="close" id="closeDialog" type="button" aria-label="Close kit details">&times;</button>
+    </div>
+    <div class="dialog-info" id="dialogInfo"></div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">This page needs JavaScript to render the kit artwork and generate downloads. Please enable JavaScript.</p></noscript>
+
+<script>
+/* ==========================================================================
+   Prime Kits PES — single-file site
+   Pure data + artwork helpers first, then the DOM layer.
+   ========================================================================== */
+
+/* --- pure helpers start --- */
+const encoder = new TextEncoder();
+
+const LEAGUES = [
+  { key: 'all',        name: 'All kits' },
+  { key: 'laliga',     name: 'La Liga' },
+  { key: 'premier',    name: 'Premier League' },
+  { key: 'seriea',     name: 'Serie A' },
+  { key: 'bundesliga', name: 'Bundesliga' },
+  { key: 'ligue1',     name: 'Ligue 1' },
+  { key: 'national',   name: 'National teams' },
+  { key: 'botola',     name: 'Botola Pro' }
+];
+
+const TYPES = [
+  { key: 'all', name: 'All types' },
+  { key: 'Home', name: 'Home' },
+  { key: 'Away', name: 'Away' },
+  { key: 'Goalkeeper', name: 'Goalkeeper' }
+];
+
+const SEASON = '2026/27';
+
+const KITS = [
+  { id: 'barcelona-home', club: 'FC Barcelona', short: 'BAR', league: 'laliga', type: 'Home', season: SEASON, pattern: 'stripes',
+    colors: { base: '#0b2a6b', second: '#b3122f', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Classic blaugrana stripes with a gold crest and clean white trim.' },
+  { id: 'real-madrid-home', club: 'Real Madrid', short: 'RMA', league: 'laliga', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#f4f6fb', second: '#e5eaf4', accent: '#f3c969', trim: '#1a2a4a', ink: '#16233f' },
+    desc: 'All-white home shirt with gold detailing and a deep navy collar.' },
+  { id: 'atletico-home', club: 'Atlético Madrid', short: 'ATM', league: 'laliga', type: 'Home', season: SEASON, pattern: 'stripes',
+    colors: { base: '#c8102e', second: '#f4f6fb', accent: '#1a2a4a', trim: '#1a2a4a', ink: '#ffffff' },
+    desc: 'Red-and-white stripes with navy trim and a sharp V-neck.' },
+  { id: 'sevilla-away', club: 'Sevilla FC', short: 'SEV', league: 'laliga', type: 'Away', season: SEASON, pattern: 'sash',
+    colors: { base: '#f6f7fb', second: '#c8102e', accent: '#f2c14e', trim: '#16233f', ink: '#16233f' },
+    desc: 'White away shirt crossed by a crimson sash with gold edging.' },
+  { id: 'real-betis-home', club: 'Real Betis', short: 'BET', league: 'laliga', type: 'Home', season: SEASON, pattern: 'stripes',
+    colors: { base: '#0f7a4f', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Green-and-white stripes with fine gold detailing.' },
+
+  { id: 'man-united-home', club: 'Manchester United', short: 'MUN', league: 'premier', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#c8102e', second: '#a50d26', accent: '#f6c453', trim: '#101014', ink: '#ffffff' },
+    desc: 'Deep red home shirt with gold collar trim and a black V-neck.' },
+  { id: 'arsenal-home', club: 'Arsenal', short: 'ARS', league: 'premier', type: 'Home', season: SEASON, pattern: 'sleeves',
+    colors: { base: '#c8102e', second: '#f4f6fb', accent: '#f6c453', trim: '#14213d', ink: '#ffffff' },
+    desc: 'Red body, white sleeves and gold accents - the classic Arsenal shape.' },
+  { id: 'liverpool-home', club: 'Liverpool', short: 'LIV', league: 'premier', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#b3122f', second: '#8f0c24', accent: '#f6c453', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'All-red home shirt with subtle gold trim.' },
+  { id: 'chelsea-away', club: 'Chelsea', short: 'CHE', league: 'premier', type: 'Away', season: SEASON, pattern: 'plain',
+    colors: { base: '#f2f0e6', second: '#e3e0d2', accent: '#0b3d91', trim: '#14213d', ink: '#16233f' },
+    desc: 'Cream away shirt with royal-blue trim and a navy collar.' },
+  { id: 'man-city-home', club: 'Manchester City', short: 'MCI', league: 'premier', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#7cc4e8', second: '#5fb2dc', accent: '#0b2a6b', trim: '#f4f6fb', ink: '#0b2a6b' },
+    desc: 'Sky-blue home shirt with crisp white and navy trim.' },
+  { id: 'tottenham-away', club: 'Tottenham Hotspur', short: 'TOT', league: 'premier', type: 'Away', season: SEASON, pattern: 'yoke',
+    colors: { base: '#12203f', second: '#f4f6fb', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Navy away shirt with a bright white shoulder yoke.' },
+
+  { id: 'ac-milan-home', club: 'AC Milan', short: 'MIL', league: 'seriea', type: 'Home', season: SEASON, pattern: 'stripes',
+    colors: { base: '#a80d24', second: '#101014', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Red-and-black stripes with gold trim and a white collar.' },
+  { id: 'inter-home', club: 'Inter', short: 'INT', league: 'seriea', type: 'Home', season: SEASON, pattern: 'stripes',
+    colors: { base: '#0a2a66', second: '#101014', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Navy-and-black stripes with gold accents.' },
+  { id: 'juventus-home', club: 'Juventus', short: 'JUV', league: 'seriea', type: 'Home', season: SEASON, pattern: 'stripes',
+    colors: { base: '#101014', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Black-and-white stripes, sharp and clean.' },
+  { id: 'napoli-home', club: 'Napoli', short: 'NAP', league: 'seriea', type: 'Home', season: SEASON, pattern: 'gradient',
+    colors: { base: '#4aa3d8', second: '#0b3d91', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Sky-blue gradient home shirt with a white collar.' },
+  { id: 'roma-home', club: 'AS Roma', short: 'ROM', league: 'seriea', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#8e1c2b', second: '#6f1220', accent: '#f2c14e', trim: '#f6c453', ink: '#ffffff' },
+    desc: 'Deep red home shirt with gold trim.' },
+
+  { id: 'bayern-home', club: 'Bayern München', short: 'FCB', league: 'bundesliga', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#d0021b', second: '#b00116', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Bold red home shirt with white trim.' },
+  { id: 'dortmund-home', club: 'Borussia Dortmund', short: 'BVB', league: 'bundesliga', type: 'Home', season: SEASON, pattern: 'yoke',
+    colors: { base: '#f7d117', second: '#101014', accent: '#101014', trim: '#101014', ink: '#101014' },
+    desc: 'Yellow home shirt with black shoulders and trim.' },
+  { id: 'leverkusen-home', club: 'Bayer Leverkusen', short: 'B04', league: 'bundesliga', type: 'Home', season: SEASON, pattern: 'halves',
+    colors: { base: '#d0021b', second: '#101014', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Red-and-black halves with white detailing.' },
+  { id: 'bayern-gk', club: 'Bayern München', short: 'FCB', league: 'bundesliga', type: 'Goalkeeper', season: SEASON, pattern: 'plain',
+    colors: { base: '#101014', second: '#1c1c22', accent: '#b6f24a', trim: '#b6f24a', ink: '#ffffff' },
+    desc: 'Black goalkeeper shirt with lime trim and a bold collar.' },
+
+  { id: 'psg-home', club: 'Paris Saint-Germain', short: 'PSG', league: 'ligue1', type: 'Home', season: SEASON, pattern: 'band',
+    colors: { base: '#0a1a3f', second: '#d81e3f', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Navy home shirt with the signature red centre band.' },
+  { id: 'marseille-away', club: 'Olympique de Marseille', short: 'OM', league: 'ligue1', type: 'Away', season: SEASON, pattern: 'plain',
+    colors: { base: '#f4f6fb', second: '#e6ecf5', accent: '#2ea3dd', trim: '#14213d', ink: '#16233f' },
+    desc: 'White away shirt with sky-blue trim.' },
+
+  { id: 'morocco-home', club: 'Morocco', short: 'MAR', league: 'national', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#c8102e', second: '#a50d26', accent: '#0f7a4f', trim: '#0f7a4f', ink: '#ffffff' },
+    desc: 'Red home shirt with green trim - the Atlas Lions colours.' },
+  { id: 'brazil-home', club: 'Brazil', short: 'BRA', league: 'national', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#f7d117', second: '#e3bd08', accent: '#0f7a4f', trim: '#0f7a4f', ink: '#0f4a2f' },
+    desc: 'Canary-yellow home shirt with green trim.' },
+  { id: 'argentina-home', club: 'Argentina', short: 'ARG', league: 'national', type: 'Home', season: SEASON, pattern: 'stripes',
+    colors: { base: '#74c0e8', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#0b2a6b' },
+    desc: 'Sky-blue and white stripes with gold accents.' },
+  { id: 'france-away', club: 'France', short: 'FRA', league: 'national', type: 'Away', season: SEASON, pattern: 'plain',
+    colors: { base: '#f4f6fb', second: '#e6ecf5', accent: '#14213d', trim: '#14213d', ink: '#16233f' },
+    desc: 'Clean white away shirt with navy trim.' },
+  { id: 'portugal-home', club: 'Portugal', short: 'POR', league: 'national', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#b3122f', second: '#8f0c24', accent: '#0f7a4f', trim: '#f2c14e', ink: '#ffffff' },
+    desc: 'Deep red home shirt with green and gold trim.' },
+  { id: 'morocco-gk', club: 'Morocco', short: 'MAR', league: 'national', type: 'Goalkeeper', season: SEASON, pattern: 'gradient',
+    colors: { base: '#0d1b2a', second: '#1e3a5f', accent: '#f2c14e', trim: '#f2c14e', ink: '#ffffff' },
+    desc: 'Dark goalkeeper shirt with gold trim.' },
+
+  { id: 'raja-home', club: 'Raja CA', short: 'RCA', league: 'botola', type: 'Home', season: SEASON, pattern: 'hoops',
+    colors: { base: '#0f7a4f', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'Green-and-white hoops with gold trim.' },
+  { id: 'wydad-home', club: 'Wydad AC', short: 'WAC', league: 'botola', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#c8102e', second: '#a50d26', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
+    desc: 'All-red home shirt with white trim.' },
+  { id: 'rs-berkane-home', club: 'RS Berkane', short: 'RSB', league: 'botola', type: 'Home', season: SEASON, pattern: 'plain',
+    colors: { base: '#f08a24', second: '#d97512', accent: '#101014', trim: '#101014', ink: '#101014' },
+    desc: 'Orange home shirt with black trim.' }
+];
+
+const SHIRT_PATH = 'M250 36 C238 36 228 40 219 46 L200 58 L26 236 C18 246 20 260 30 266 L100 314 C108 320 120 318 126 310 L140 294 L128 600 C128 610 134 616 144 616 L456 616 C466 616 472 610 472 600 L460 294 L474 310 C480 318 492 320 500 314 L570 266 C580 260 582 246 574 236 L400 58 L381 46 C372 40 362 36 350 36 C332 66 268 66 250 36 Z';
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, function (ch) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+  });
+}
+
+function hexLum(hex) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map(function (c) { return c + c; }).join('') : h, 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+}
+
+function readableOn(hex) { return hexLum(hex) > 0.62 ? '#0a1220' : '#ffffff'; }
+
+function leagueName(key) {
+  const row = LEAGUES.filter(function (l) { return l.key === key; })[0];
+  return row ? row.name : key;
+}
+
+function normText(str) {
+  return String(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+let svgSeq = 0;
+
+function kitSVG(kit) {
+  const u = 'p' + (++svgSeq);
+  const c = kit.colors;
+  const accentInk = readableOn(c.accent);
+  const trimInk = readableOn(c.trim);
+
+  let pattern = '';
+  switch (kit.pattern) {
+    case 'stripes': {
+      let bars = '';
+      for (let i = 1; i < 9; i += 2) {
+        bars += '<rect x="' + (i * 66.6667).toFixed(1) + '" y="0" width="67.7" height="760"/>';
+      }
+      pattern = '<g fill="' + c.second + '">' + bars + '</g>';
+      break;
+    }
+    case 'pinstripes': {
+      let bars = '';
+      for (let x = 0; x < 600; x += 28) {
+        bars += '<rect x="' + x + '" y="0" width="6" height="760"/>';
+      }
+      pattern = '<g fill="' + c.second + '" opacity=".9">' + bars + '</g>';
+      break;
+    }
+    case 'hoops': {
+      let bars = '';
+      for (let y = 0; y < 760; y += 84) {
+        bars += '<rect x="0" y="' + (y + 12) + '" width="600" height="46"/>';
+      }
+      pattern = '<g fill="' + c.second + '">' + bars + '</g>';
+      break;
+    }
+    case 'halves':
+      pattern = '<rect x="300" y="0" width="300" height="760" fill="' + c.second + '"/>';
+      break;
+    case 'sash':
+      pattern =
+        '<path d="M-60 118 L620 498 L620 602 L-60 222 Z" fill="' + c.second + '"/>' +
+        '<path d="M-60 108 L620 488" stroke="' + c.accent + '" stroke-width="4" opacity=".9"/>' +
+        '<path d="M-60 230 L620 610" stroke="' + c.accent + '" stroke-width="4" opacity=".9"/>';
+      break;
+    case 'band':
+      pattern =
+        '<rect x="225" y="0" width="150" height="760" fill="' + c.second + '"/>' +
+        '<rect x="216" y="0" width="6" height="760" fill="' + c.accent + '" opacity=".85"/>' +
+        '<rect x="378" y="0" width="6" height="760" fill="' + c.accent + '" opacity=".85"/>';
+      break;
+    case 'gradient':
+      pattern = '<rect x="0" y="0" width="600" height="760" fill="url(#grad-' + u + ')"/>';
+      break;
+    case 'yoke':
+      pattern = '<path d="M0 0 L600 0 L600 132 C500 162 420 140 300 140 C180 140 100 162 0 132 Z" fill="' + c.second + '"/>';
+      break;
+    case 'sleeves':
+      pattern =
+        '<path d="M200 58 L26 236 L100 314 L140 294 Z" fill="' + c.second + '"/>' +
+        '<path d="M400 58 L574 236 L500 314 L460 294 Z" fill="' + c.second + '"/>';
+      break;
+    default:
+      pattern = '';
+  }
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" width="600" height="660" role="img" aria-label="' +
+    esc(kit.club) + ' ' + esc(kit.type) + ' kit concept">' +
+    '<defs>' +
+      '<clipPath id="clip-' + u + '"><path d="' + SHIRT_PATH + '"/></clipPath>' +
+      '<linearGradient id="shade-' + u + '" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#000" stop-opacity=".34"/>' +
+        '<stop offset=".18" stop-color="#000" stop-opacity="0"/>' +
+        '<stop offset=".7" stop-color="#000" stop-opacity="0"/>' +
+        '<stop offset="1" stop-color="#000" stop-opacity=".42"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="light-' + u + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#fff" stop-opacity=".17"/>' +
+        '<stop offset=".42" stop-color="#fff" stop-opacity="0"/>' +
+        '<stop offset="1" stop-color="#000" stop-opacity=".16"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="grad-' + u + '" x1="0" y1="0" x2=".85" y2="1">' +
+        '<stop offset="0" stop-color="' + c.base + '"/>' +
+        '<stop offset="1" stop-color="' + c.second + '"/>' +
+      '</linearGradient>' +
+      '<filter id="ds-' + u + '" x="-25%" y="-15%" width="150%" height="140%">' +
+        '<feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".42"/>' +
+      '</filter>' +
+    '</defs>' +
+    '<g filter="url(#ds-' + u + ')" stroke-linejoin="round">' +
+      '<path d="' + SHIRT_PATH + '" fill="' + c.base + '" stroke="' + c.base + '" stroke-width="10"/>' +
+      '<g clip-path="url(#clip-' + u + ')">' + pattern +
+        '<rect x="0" y="0" width="600" height="660" fill="url(#light-' + u + ')"/>' +
+        '<rect x="0" y="0" width="600" height="660" fill="url(#shade-' + u + ')"/>' +
+        '<path d="M150 310 L142 594" stroke="' + c.accent + '" stroke-opacity=".3" stroke-width="3"/>' +
+        '<path d="M450 310 L458 594" stroke="' + c.accent + '" stroke-opacity=".3" stroke-width="3"/>' +
+      '</g>' +
+      '<path d="' + SHIRT_PATH + '" fill="none" stroke="#02060d" stroke-opacity=".5" stroke-width="2.4"/>' +
+      '<g clip-path="url(#clip-' + u + ')">' +
+      '<path d="M250 36 C268 66 332 66 350 36 C334 92 266 92 250 36 Z" fill="#070b14" opacity=".92"/>' +
+      '<path d="M250 36 C268 66 332 66 350 36" fill="none" stroke="' + c.trim + '" stroke-width="11" stroke-linecap="round"/>' +
+      '<path d="M26 236 L100 314" fill="none" stroke="' + c.trim + '" stroke-width="12" stroke-linecap="round"/>' +
+      '<path d="M574 236 L500 314" fill="none" stroke="' + c.trim + '" stroke-width="12" stroke-linecap="round"/>' +
+      '<path d="M134 604 L466 604" fill="none" stroke="' + c.trim + '" stroke-width="8" opacity=".92"/>' +
+      '<path d="M208 198 l4.5 13 13.5 .8 -10.8 8.3 3.6 13.4 -10.8 -7.6 -10.8 7.6 3.6 -13.4 -10.8 -8.3 13.5 -.8 Z" fill="' + c.trim + '" opacity=".95"/>' +
+      '<path d="M182 232 h52 v38 c0 26 -13 41 -26 48 c-13 -7 -26 -22 -26 -48 Z" fill="' + c.accent + '" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/>' +
+      '<text x="208" y="279" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="800" fill="' + accentInk + '">' + esc(kit.short) + '</text>' +
+      '<circle cx="392" cy="262" r="20" fill="' + c.trim + '" opacity=".95"/>' +
+      '<text x="392" y="267" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" letter-spacing=".5" fill="' + trimInk + '">PES</text>' +
+      '<text x="300" y="582" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="5" fill="' + c.ink + '" fill-opacity=".5">PRIME KITS</text>' +
+      '</g>' +
+    '</g>' +
+  '</svg>';
+}
+
+function kitBase(kit) {
+  return 'prime-kits-' + kit.id + '-' + kit.season.replace(/\//g, '');
+}
+
+function makeReadme(kit) {
+  const today = new Date().toISOString().slice(0, 10);
+  const base = kitBase(kit);
+  return [
+    'PRIME KITS PES - ' + kit.club + ' ' + kit.type + ' kit (' + kit.season + ')',
+    '==================================================',
+    '',
+    'Collection: ' + leagueName(kit.league),
+    'Palette: ' + kit.colors.base + ' / ' + kit.colors.second + ' / ' + kit.colors.accent,
+    'Generated: ' + today,
+    '',
+    'FILES',
+    '  ' + base + '.svg   scalable, fully editable vector artwork',
+    '  ' + base + '.png   transparent 1200 x 1320 mockup',
+    '  README.txt           this file',
+    '',
+    'HOW TO USE',
+    '  1. Design reference: open the SVG to change colours, collar or sponsor area.',
+    '  2. PES / eFootball: this is a front-view concept, not a UV-mapped texture.',
+    '     To build a game-ready kit, rebuild the artwork on a 1024x1024 (PES 2021)',
+    '     or 2048x2048 texture layout with your kit tool, then test it in-game with',
+    '     the exact game version and patch you use.',
+    '  3. Keep this note if you republish the artwork somewhere.',
+    '',
+    'TERMS',
+    '  Personal use only. Do not resell or re-upload these files as your own pack.',
+    '  Club names, colours and any real-world marks belong to their respective owners.',
+    '  This is an unofficial fan concept, not affiliated with or endorsed by any club,',
+    '  league, federation, kit manufacturer or game publisher.',
+    '',
+    'Prime Kits PES - youtube.com/@matchforge-l4o',
+    ''
+  ].join('\r\n');
+}
+
+/* CRC32 + store-only ZIP (no dependencies) */
+const CRC_TABLE = (function () {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) { c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; }
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) {
+    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function zipStore(files) {
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() / 2) & 31);
+  const dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+  files.forEach(function (file) {
+    const name = encoder.encode(file.name);
+    const data = file.data;
+    const crc = crc32(data);
+
+    const local = new Uint8Array(30 + name.length);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, name.length, true);
+    lv.setUint16(28, 0, true);
+    local.set(name, 30);
+
+    const cd = new Uint8Array(46 + name.length);
+    const cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    cd.set(name, 46);
+
+    chunks.push(local, data);
+    central.push(cd);
+    offset += local.length + data.length;
+  });
+
+  const cdSize = central.reduce(function (sum, part) { return sum + part.length; }, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob(chunks.concat(central, [eocd]), { type: 'application/zip' });
+}
+/* --- pure helpers end --- */
+
+/* --------------------------------------------------------------------------
+   DOM layer
+   -------------------------------------------------------------------------- */
+(function () {
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  const grid = $('#grid');
+  const dialog = $('#kitDialog');
+  const dialogArt = $('#dialogArt');
+  const dialogInfo = $('#dialogInfo');
+  const toasts = $('#toasts');
+  const searchWrap = $('#searchWrap');
+  const qInput = $('#q');
+  const leagueChips = $('#leagueChips');
+  const typeChips = $('#typeChips');
+  const favChip = $('#favChip');
+  const favCountEl = $('#favCount');
+  const resultCount = $('#resultCount');
+  const clearQ = $('#clearQ');
+  const resetBtn = $('#reset');
+  const downloadAllBtn = $('#downloadAll');
+  const menuBtn = $('#menuBtn');
+  const nav = $('#primary-nav');
+
+  const FAV_KEY = 'primekits.favorites.v1';
+  const state = { league: 'all', type: 'all', q: '', favOnly: false };
+  let favorites = new Set();
+  let currentKit = null;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    if (Array.isArray(saved)) { favorites = new Set(saved.filter(function (id) { return KITS.some(function (k) { return k.id === id; }); })); }
+  } catch (err) { favorites = new Set(); }
+
+  function saveFavorites() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favorites))); } catch (err) { /* storage blocked */ }
+  }
+
+  function toast(message, kind) {
+    const el = document.createElement('div');
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+    el.textContent = message;
+    toasts.appendChild(el);
+    setTimeout(function () {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(6px)';
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    }, 3200);
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  async function renderPNG(kit) {
+    const svg = kitSVG(kit);
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    try {
+      const img = new Image();
+      img.decoding = 'sync';
+      await new Promise(function (resolve, reject) {
+        img.onload = function () { resolve(); };
+        img.onerror = function () { reject(new Error('Could not render the SVG')); };
+        img.src = url;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 1320;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return await new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('PNG encoding failed')); }, 'image/png');
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function downloadKit(kit, format) {
+    if (!kit) return;
+    const base = kitBase(kit);
+    try {
+      if (format === 'svg') {
+        downloadBlob(new Blob([kitSVG(kit)], { type: 'image/svg+xml;charset=utf-8' }), base + '.svg');
+        toast('SVG downloaded', 'ok');
+        return;
+      }
+      if (format === 'png') {
+        toast('Rendering PNG\u2026');
+        const png = await renderPNG(kit);
+        downloadBlob(png, base + '.png');
+        toast('PNG downloaded', 'ok');
+        return;
+      }
+      toast('Packing your ZIP\u2026');
+      const png = await renderPNG(kit);
+      const files = [
+        { name: base + '.svg', data: encoder.encode(kitSVG(kit)) },
+        { name: base + '.png', data: new Uint8Array(await png.arrayBuffer()) },
+        { name: 'README.txt', data: encoder.encode(makeReadme(kit)) }
+      ];
+      downloadBlob(zipStore(files), base + '.zip');
+      toast('ZIP downloaded \u2014 check your downloads folder', 'ok');
+    } catch (err) {
+      console.error(err);
+      toast('Download failed. Please try again.', 'err');
+    }
+  }
+
+  function countForLeague(key) {
+    return key === 'all' ? KITS.length : KITS.filter(function (k) { return k.league === key; }).length;
+  }
+  function countForType(key) {
+    return key === 'all' ? KITS.length : KITS.filter(function (k) { return k.type === key; }).length;
+  }
+
+  function setLeague(key) {
+    state.league = key;
+    $$('.chip[data-league]', leagueChips).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.league === state.league));
+    });
+    render();
+  }
+
+  function buildChips() {
+    LEAGUES.forEach(function (league) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.dataset.league = league.key;
+      btn.setAttribute('aria-pressed', String(state.league === league.key));
+      btn.innerHTML = esc(league.name) + ' <span class="n">' + countForLeague(league.key) + '</span>';
+      btn.addEventListener('click', function () { setLeague(league.key); });
+      leagueChips.appendChild(btn);
+    });
+
+    TYPES.forEach(function (type) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.dataset.type = type.key;
+      btn.setAttribute('aria-pressed', String(state.type === type.key));
+      btn.innerHTML = esc(type.name) + ' <span class="n">' + countForType(type.key) + '</span>';
+      btn.addEventListener('click', function () {
+        state.type = type.key;
+        $$('.chip', typeChips).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === state.type)); });
+        render();
+      });
+      typeChips.appendChild(btn);
+    });
+  }
+
+  function cardHTML(kit, index) {
+    const saved = favorites.has(kit.id);
+    return '<article class="card" style="animation-delay:' + Math.min(index, 10) * 22 + 'ms">' +
+      '<div class="thumb-wrap">' +
+        '<button class="thumb" type="button" data-open="' + kit.id + '" aria-label="Open ' + esc(kit.club) + ' ' + esc(kit.type) + ' kit details">' +
+          kitSVG(kit) +
+        '</button>' +
+        '<span class="badge">' + esc(kit.type) + '</span>' +
+        '<button class="fav" type="button" data-fav="' + kit.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? 'Remove from saved' : 'Save') + ' ' + esc(kit.club) + ' kit">&#9829;</button>' +
+        '<button class="quick" type="button" data-quick="' + kit.id + '" aria-label="Download ' + esc(kit.club) + ' ' + esc(kit.type) + ' ZIP">&darr;</button>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<h3>' + esc(kit.club) + '</h3>' +
+        '<p class="meta">' + esc(leagueName(kit.league)) + ' &middot; ' + esc(kit.season) + '</p>' +
+        '<div class="card-actions">' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-open="' + kit.id + '">View kit</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-quick="' + kit.id + '" aria-label="Download ' + esc(kit.club) + ' ZIP">&#8595; ZIP</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function filteredKits() {
+    const needle = normText(state.q.trim());
+    return KITS.filter(function (kit) {
+      if (state.league !== 'all' && kit.league !== state.league) return false;
+      if (state.type !== 'all' && kit.type !== state.type) return false;
+      if (state.favOnly && !favorites.has(kit.id)) return false;
+      if (!needle) return true;
+      const haystack = normText([kit.club, kit.short, kit.type, kit.season, leagueName(kit.league), kit.desc].join(' '));
+      return haystack.indexOf(needle) !== -1;
+    });
+  }
+
+  function updateFavUI() {
+    favCountEl.textContent = String(favorites.size);
+    favChip.setAttribute('aria-pressed', String(state.favOnly));
+  }
+
+  function render() {
+    const kits = filteredKits();
+    grid.innerHTML = kits.length
+      ? kits.map(cardHTML).join('')
+      : '<div class="empty"><b>No kits match those filters</b>Try a different club, league or kit type.<br><button class="btn btn-ghost btn-sm" type="button" data-reset>Reset filters</button></div>';
+
+    const total = KITS.length;
+    resultCount.textContent = kits.length === total
+      ? total + ' kits'
+      : kits.length + ' of ' + total + ' kits';
+    searchWrap.classList.toggle('has-value', state.q.length > 0);
+    updateFavUI();
+  }
+
+  function resetFilters() {
+    state.league = 'all';
+    state.type = 'all';
+    state.q = '';
+    state.favOnly = false;
+    qInput.value = '';
+    $$('.chip[data-league]', leagueChips).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.league === 'all')); });
+    $$('.chip[data-type]', typeChips).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === 'all')); });
+    render();
+  }
+
+  function toggleFavorite(id) {
+    if (favorites.has(id)) { favorites.delete(id); } else { favorites.add(id); }
+    saveFavorites();
+    updateFavUI();
+    const btn = $('[data-fav="' + id + '"]', grid);
+    if (btn) {
+      const saved = favorites.has(id);
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.setAttribute('aria-label', (saved ? 'Remove from saved' : 'Save') + ' ' + (KITS.filter(function (k) { return k.id === id; })[0] || {}).club + ' kit');
+    }
+    if (state.favOnly) render();
+    toast(favorites.has(id) ? 'Saved to your favourites' : 'Removed from favourites');
+  }
+
+  function setHash(id) {
+    try { history.replaceState(null, '', location.pathname + location.search + (id ? '#kit-' + id : '')); } catch (err) { /* file protocol edge case */ }
+  }
+
+  function openKit(id) {
+    const kit = KITS.filter(function (k) { return k.id === id; })[0];
+    if (!kit) return;
+    currentKit = kit;
+
+    dialogArt.querySelector('svg') && dialogArt.querySelector('svg').remove();
+    dialogArt.insertAdjacentHTML('beforeend', kitSVG(kit));
+
+    const saved = favorites.has(kit.id);
+    dialogInfo.innerHTML =
+      '<div class="pills">' +
+        '<span class="pill">' + esc(leagueName(kit.league)) + '</span>' +
+        '<span class="pill red">' + esc(kit.type) + '</span>' +
+        '<span class="pill">' + esc(kit.season) + '</span>' +
+      '</div>' +
+      '<h2 id="dlTitle">' + esc(kit.club) + '</h2>' +
+      '<p class="dialog-sub">' + esc(kit.type) + ' kit concept &middot; ' + esc(kit.season) + '</p>' +
+      '<p class="dialog-desc">' + esc(kit.desc) + '</p>' +
+      '<div class="swatches" aria-hidden="true">' +
+        '<span class="sw" style="background:' + kit.colors.base + '" title="Base ' + kit.colors.base + '"></span>' +
+        '<span class="sw" style="background:' + kit.colors.second + '" title="Secondary ' + kit.colors.second + '"></span>' +
+        '<span class="sw" style="background:' + kit.colors.accent + '" title="Accent ' + kit.colors.accent + '"></span>' +
+        '<span class="sw" style="background:' + kit.colors.trim + '" title="Trim ' + kit.colors.trim + '"></span>' +
+      '</div>' +
+      '<span class="sw-lab">' + [kit.colors.base, kit.colors.second, kit.colors.accent, kit.colors.trim].join(' &middot; ') + '</span>' +
+      '<div class="dl-label">What you get</div>' +
+      '<ul class="includes">' +
+        '<li>Scalable SVG artwork &mdash; editable colours and details</li>' +
+        '<li>Transparent PNG mockup, 1200 &times; 1320 px</li>' +
+        '<li>README with PES / eFootball usage notes and terms</li>' +
+      '</ul>' +
+      '<div class="dl-actions">' +
+        '<button class="btn btn-primary" type="button" data-dl="zip">&#8595; Download ZIP</button>' +
+        '<button class="btn btn-ghost" type="button" data-dl="png">PNG</button>' +
+        '<button class="btn btn-ghost" type="button" data-dl="svg">SVG</button>' +
+      '</div>' +
+      '<button class="copy" type="button" data-copy>Copy share link</button> ' +
+      '<button class="copy" type="button" data-fav-dialog aria-pressed="' + saved + '">' + (saved ? '&#9829; Saved' : '&#9825; Save kit') + '</button>' +
+      '<p class="fine">These are concept mockups, not UV-mapped game textures. Use the SVG to build your own texture, and test in-game with your exact game version and patch.</p>';
+
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    document.body.classList.add('lock');
+    setHash(kit.id);
+  }
+
+  function closeKit() {
+    if (dialog.open) dialog.close();
+    document.body.classList.remove('lock');
+    currentKit = null;
+    setHash('');
+  }
+
+  async function downloadAllSVGs() {
+    toast('Packing ' + KITS.length + ' SVG files\u2026');
+    const files = KITS.map(function (kit) {
+      return { name: kit.id + '.svg', data: encoder.encode(kitSVG(kit)) };
+    });
+    files.push({
+      name: 'README.txt',
+      data: encoder.encode(
+        'PRIME KITS PES - full SVG collection (' + KITS.length + ' kits)\r\n' +
+        'Season ' + SEASON + '\r\n\r\n' +
+        'Each SVG is an editable front-view concept. These are not game-ready textures.\r\n' +
+        'Personal use only. Club marks belong to their owners.\r\n' +
+        'youtube.com/@matchforge-l4o\r\n'
+      )
+    });
+    downloadBlob(zipStore(files), 'prime-kits-all-svgs.zip');
+    toast('Collection ZIP downloaded (' + KITS.length + ' SVGs)', 'ok');
+  }
+
+  function copyShareLink() {
+    if (!currentKit) return;
+    const url = location.href.split('#')[0] + '#kit-' + currentKit.id;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast('Link copied', 'ok'); }, function () { toast(url); });
+    } else {
+      toast(url);
+    }
+  }
+
+  /* events */
+  grid.addEventListener('click', function (event) {
+    const favBtn = event.target.closest('[data-fav]');
+    if (favBtn) { toggleFavorite(favBtn.dataset.fav); return; }
+    const quickBtn = event.target.closest('[data-quick]');
+    if (quickBtn) {
+      const kit = KITS.filter(function (k) { return k.id === quickBtn.dataset.quick; })[0];
+      downloadKit(kit, 'zip');
+      return;
+    }
+    const resetEl = event.target.closest('[data-reset]');
+    if (resetEl) { resetFilters(); return; }
+    const openBtn = event.target.closest('[data-open]');
+    if (openBtn) { openKit(openBtn.dataset.open); }
+  });
+
+  dialogInfo.addEventListener('click', function (event) {
+    const dl = event.target.closest('[data-dl]');
+    if (dl) { downloadKit(currentKit, dl.dataset.dl); return; }
+    if (event.target.closest('[data-copy]')) { copyShareLink(); return; }
+    const fav = event.target.closest('[data-fav-dialog]');
+    if (fav && currentKit) {
+      toggleFavorite(currentKit.id);
+      const saved = favorites.has(currentKit.id);
+      fav.setAttribute('aria-pressed', String(saved));
+      fav.innerHTML = saved ? '&#9829; Saved' : '&#9825; Save kit';
+    }
+  });
+
+  $('#closeDialog').addEventListener('click', closeKit);
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) closeKit();
+  });
+  dialog.addEventListener('close', function () {
+    document.body.classList.remove('lock');
+    currentKit = null;
+    setHash('');
+  });
+
+  qInput.addEventListener('input', function () {
+    state.q = qInput.value;
+    render();
+  });
+  clearQ.addEventListener('click', function () {
+    state.q = '';
+    qInput.value = '';
+    qInput.focus();
+    render();
+  });
+  favChip.addEventListener('click', function () {
+    state.favOnly = !state.favOnly;
+    render();
+  });
+  resetBtn.addEventListener('click', resetFilters);
+  $$('[data-league-link]').forEach(function (link) {
+    link.addEventListener('click', function () { setLeague(link.dataset.leagueLink); });
+  });
+  downloadAllBtn.addEventListener('click', downloadAllSVGs);
+
+  menuBtn.addEventListener('click', function () {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  nav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    const match = location.hash.match(/^#kit-(.+)$/);
+    if (match) openKit(match[1]);
+  });
+
+  /* boot */
+  $('#statKits').textContent = String(KITS.length);
+  $('#statLeagues').textContent = String(LEAGUES.length - 1);
+  $$('[data-hero-kit]').forEach(function (el) {
+    const kit = KITS.filter(function (k) { return k.id === el.dataset.heroKit; })[0];
+    if (kit) el.innerHTML = kitSVG(kit);
+  });
+  buildChips();
+  render();
+
+  const deepLink = location.hash.match(/^#kit-(.+)$/);
+  if (deepLink) setTimeout(function () { openKit(deepLink[1]); }, 60);
+})();
+</script>
+</body>
+</html>

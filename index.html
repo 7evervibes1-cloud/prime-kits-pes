@@ -128,15 +128,16 @@ section{scroll-margin-top:92px}
 
 /* grid + cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}
-.card{background:linear-gradient(180deg,#0e1a2d,#080f1c);border:1px solid #1d3355;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s;animation:rise .4s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,#0e1a2d,#080f1c);border:1px solid #1d3355;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);border-color:#31578a;box-shadow:0 24px 44px -24px #000}
 .thumb-wrap{position:relative;background:radial-gradient(circle at 50% 42%,#274667 0%,#101d33 56%,#0a1220 100%)}
-.thumb{display:block;width:100%;padding:14px 12px 8px;border:0;background:none;cursor:pointer}
+.thumb{display:block;width:100%;padding:14px 12px 8px;border:0;background:none;cursor:pointer;position:relative}
 .thumb svg{display:block;width:100%;height:auto;max-height:236px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45));transition:transform .28s ease}
+.thumb .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;border-radius:12px;z-index:1}
+.dialog-art .shot{position:static;width:100%;height:auto;max-height:min(560px,calc(100dvh - 96px));object-fit:contain;padding:0;background:transparent;border-radius:12px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .card:hover .thumb svg{transform:scale(1.045) translateY(-3px)}
-.badge{position:absolute;top:9px;left:10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#dbe8fb;background:rgba(6,12,22,.72);border:1px solid #2c4a72;border-radius:999px;padding:4px 9px;backdrop-filter:blur(4px)}
-.fav{position:absolute;top:7px;right:8px;width:33px;height:33px;border-radius:50%;background:rgba(6,12,22,.75);border:1px solid #2a4468;color:#93a9c8;display:grid;place-items:center;cursor:pointer;transition:.16s;font-size:15px;line-height:1}
+.badge{position:absolute;top:9px;left:10px;z-index:3;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#dbe8fb;background:rgba(6,12,22,.72);border:1px solid #2c4a72;border-radius:999px;padding:4px 9px;backdrop-filter:blur(4px)}
+.fav{position:absolute;top:7px;right:8px;z-index:4;width:33px;height:33px;border-radius:50%;background:rgba(6,12,22,.75);border:1px solid #2a4468;color:#93a9c8;display:grid;place-items:center;cursor:pointer;transition:.16s;font-size:15px;line-height:1}
 .fav:hover{color:#ff8ba0;border-color:#a33}
 .fav[aria-pressed="true"]{color:#ff5470;border-color:#ff5470;background:rgba(255,84,112,.14)}
 .quick{position:absolute;right:9px;bottom:9px;width:36px;height:36px;border-radius:50%;background:#0b1728;border:1px solid #2a4468;color:#cfe0fb;display:grid;place-items:center;cursor:pointer;transition:.18s;z-index:2}
@@ -306,7 +307,7 @@ body.lock{overflow:hidden}
       <a href="#faq">FAQ</a>
     </nav>
     <div class="head-actions">
-      <a class="btn btn-ghost btn-sm" href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener"><span class="ico">&#9654;</span> MATCH FORGE</a>
+      <a class="btn btn-ghost btn-sm" data-youtube href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener"><span class="ico">&#9654;</span> MATCH FORGE</a>
       <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -315,12 +316,12 @@ body.lock{overflow:hidden}
 <main id="top">
   <section class="wrap hero" aria-labelledby="heroTitle">
     <div>
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> SEASON 2026/27 &middot; FREE DOWNLOADS</span>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> <span data-site="eyebrow">SEASON 2026/27 &middot; FREE DOWNLOADS</span></span>
       <h1 id="heroTitle">PRIME KITS <em>PES</em></h1>
-      <p class="lede">Hand-built football kit concepts for your favourite clubs and national teams. Pick a design, open the detail view, and download editable SVG and high-resolution PNG files &mdash; no sign-in, no paywall.</p>
+      <p class="lede" data-site="lede">Hand-built football kit concepts for your favourite clubs and national teams. Pick a design, open the detail view, and download editable SVG and high-resolution PNG files &mdash; no sign-in, no paywall.</p>
       <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
         <a class="btn btn-primary" href="#kits">EXPLORE KITS &#8595;</a>
-        <a class="btn btn-ghost" href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener"><span class="ico">&#9654;</span> SUBSCRIBE ON YOUTUBE</a>
+        <a class="btn btn-ghost" data-youtube href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener"><span class="ico">&#9654;</span> SUBSCRIBE ON YOUTUBE</a>
       </div>
       <div class="hero-tags" aria-hidden="true">
         <span class="tag">LA LIGA</span><span class="tag">PREMIER LEAGUE</span><span class="tag">SERIE A</span><span class="tag">BUNDESLIGA</span><span class="tag">LIGUE 1</span><span class="tag">NATIONAL TEAMS</span><span class="tag">BOTOLA PRO</span>
@@ -382,9 +383,9 @@ body.lock{overflow:hidden}
       <span class="yt" aria-hidden="true">&#9654;</span>
       <div class="support-copy">
         <h2 id="supportTitle">Built by MATCH FORGE</h2>
-        <p>Every download here is free and needs no subscription check &mdash; those fake &ldquo;verify your subscription&rdquo; buttons are gone. If these designs help your channel, subscribing is the best way to say thanks.</p>
+        <p data-site="supportText">Every download here is free and needs no subscription check &mdash; those fake &ldquo;verify your subscription&rdquo; buttons are gone. If these designs help your channel, subscribing is the best way to say thanks.</p>
       </div>
-      <a class="btn btn-primary" href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">&#9654; Subscribe on YouTube</a>
+      <a class="btn btn-primary" data-youtube href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">&#9654; Subscribe on YouTube</a>
     </div>
   </section>
 
@@ -444,7 +445,7 @@ body.lock{overflow:hidden}
       </div>
       <div>
         <h4>Community</h4>
-        <a href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">YouTube &middot; MATCH FORGE</a>
+        <a data-youtube href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">YouTube &middot; MATCH FORGE</a>
         <a href="#faq">FAQ</a>
         <a href="#support">Support the project</a>
       </div>
@@ -465,6 +466,582 @@ body.lock{overflow:hidden}
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <noscript><p class="noscript">This page needs JavaScript to render the kit artwork and generate downloads. Please enable JavaScript.</p></noscript>
 
+<script type="application/json" id="kitsSeed">
+[
+  {
+    "id": "barcelona-home",
+    "club": "FC Barcelona",
+    "short": "BAR",
+    "league": "laliga",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "stripes",
+    "colors": {
+      "base": "#0b2a6b",
+      "second": "#b3122f",
+      "accent": "#f2c14e",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Classic blaugrana stripes with a gold crest and clean white trim.",
+    "image": ""
+  },
+  {
+    "id": "real-madrid-home",
+    "club": "Real Madrid",
+    "short": "RMA",
+    "league": "laliga",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#f4f6fb",
+      "second": "#e5eaf4",
+      "accent": "#f3c969",
+      "trim": "#1a2a4a",
+      "ink": "#16233f"
+    },
+    "desc": "All-white home shirt with gold detailing and a deep navy collar.",
+    "image": ""
+  },
+  {
+    "id": "atletico-home",
+    "club": "Atlético Madrid",
+    "short": "ATM",
+    "league": "laliga",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "stripes",
+    "colors": {
+      "base": "#c8102e",
+      "second": "#f4f6fb",
+      "accent": "#1a2a4a",
+      "trim": "#1a2a4a",
+      "ink": "#ffffff"
+    },
+    "desc": "Red-and-white stripes with navy trim and a sharp V-neck.",
+    "image": ""
+  },
+  {
+    "id": "sevilla-away",
+    "club": "Sevilla FC",
+    "short": "SEV",
+    "league": "laliga",
+    "type": "Away",
+    "season": "2026/27",
+    "pattern": "sash",
+    "colors": {
+      "base": "#f6f7fb",
+      "second": "#c8102e",
+      "accent": "#f2c14e",
+      "trim": "#16233f",
+      "ink": "#16233f"
+    },
+    "desc": "White away shirt crossed by a crimson sash with gold edging.",
+    "image": ""
+  },
+  {
+    "id": "real-betis-home",
+    "club": "Real Betis",
+    "short": "BET",
+    "league": "laliga",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "stripes",
+    "colors": {
+      "base": "#0f7a4f",
+      "second": "#f4f6fb",
+      "accent": "#f2c14e",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Green-and-white stripes with fine gold detailing.",
+    "image": ""
+  },
+  {
+    "id": "man-united-home",
+    "club": "Manchester United",
+    "short": "MUN",
+    "league": "premier",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#c8102e",
+      "second": "#a50d26",
+      "accent": "#f6c453",
+      "trim": "#101014",
+      "ink": "#ffffff"
+    },
+    "desc": "Deep red home shirt with gold collar trim and a black V-neck.",
+    "image": ""
+  },
+  {
+    "id": "arsenal-home",
+    "club": "Arsenal",
+    "short": "ARS",
+    "league": "premier",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "sleeves",
+    "colors": {
+      "base": "#c8102e",
+      "second": "#f4f6fb",
+      "accent": "#f6c453",
+      "trim": "#14213d",
+      "ink": "#ffffff"
+    },
+    "desc": "Red body, white sleeves and gold accents - the classic Arsenal shape.",
+    "image": ""
+  },
+  {
+    "id": "liverpool-home",
+    "club": "Liverpool",
+    "short": "LIV",
+    "league": "premier",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#b3122f",
+      "second": "#8f0c24",
+      "accent": "#f6c453",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "All-red home shirt with subtle gold trim.",
+    "image": ""
+  },
+  {
+    "id": "chelsea-away",
+    "club": "Chelsea",
+    "short": "CHE",
+    "league": "premier",
+    "type": "Away",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#f2f0e6",
+      "second": "#e3e0d2",
+      "accent": "#0b3d91",
+      "trim": "#14213d",
+      "ink": "#16233f"
+    },
+    "desc": "Cream away shirt with royal-blue trim and a navy collar.",
+    "image": ""
+  },
+  {
+    "id": "man-city-home",
+    "club": "Manchester City",
+    "short": "MCI",
+    "league": "premier",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#7cc4e8",
+      "second": "#5fb2dc",
+      "accent": "#0b2a6b",
+      "trim": "#f4f6fb",
+      "ink": "#0b2a6b"
+    },
+    "desc": "Sky-blue home shirt with crisp white and navy trim.",
+    "image": ""
+  },
+  {
+    "id": "tottenham-away",
+    "club": "Tottenham Hotspur",
+    "short": "TOT",
+    "league": "premier",
+    "type": "Away",
+    "season": "2026/27",
+    "pattern": "yoke",
+    "colors": {
+      "base": "#12203f",
+      "second": "#f4f6fb",
+      "accent": "#f4f6fb",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Navy away shirt with a bright white shoulder yoke.",
+    "image": ""
+  },
+  {
+    "id": "ac-milan-home",
+    "club": "AC Milan",
+    "short": "MIL",
+    "league": "seriea",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "stripes",
+    "colors": {
+      "base": "#a80d24",
+      "second": "#101014",
+      "accent": "#f2c14e",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Red-and-black stripes with gold trim and a white collar.",
+    "image": ""
+  },
+  {
+    "id": "inter-home",
+    "club": "Inter",
+    "short": "INT",
+    "league": "seriea",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "stripes",
+    "colors": {
+      "base": "#0a2a66",
+      "second": "#101014",
+      "accent": "#f2c14e",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Navy-and-black stripes with gold accents.",
+    "image": ""
+  },
+  {
+    "id": "juventus-home",
+    "club": "Juventus",
+    "short": "JUV",
+    "league": "seriea",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "stripes",
+    "colors": {
+      "base": "#101014",
+      "second": "#f4f6fb",
+      "accent": "#f2c14e",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Black-and-white stripes, sharp and clean.",
+    "image": ""
+  },
+  {
+    "id": "napoli-home",
+    "club": "Napoli",
+    "short": "NAP",
+    "league": "seriea",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "gradient",
+    "colors": {
+      "base": "#4aa3d8",
+      "second": "#0b3d91",
+      "accent": "#f4f6fb",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Sky-blue gradient home shirt with a white collar.",
+    "image": ""
+  },
+  {
+    "id": "roma-home",
+    "club": "AS Roma",
+    "short": "ROM",
+    "league": "seriea",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#8e1c2b",
+      "second": "#6f1220",
+      "accent": "#f2c14e",
+      "trim": "#f6c453",
+      "ink": "#ffffff"
+    },
+    "desc": "Deep red home shirt with gold trim.",
+    "image": ""
+  },
+  {
+    "id": "bayern-home",
+    "club": "Bayern München",
+    "short": "FCB",
+    "league": "bundesliga",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#d0021b",
+      "second": "#b00116",
+      "accent": "#f4f6fb",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Bold red home shirt with white trim.",
+    "image": ""
+  },
+  {
+    "id": "dortmund-home",
+    "club": "Borussia Dortmund",
+    "short": "BVB",
+    "league": "bundesliga",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "yoke",
+    "colors": {
+      "base": "#f7d117",
+      "second": "#101014",
+      "accent": "#101014",
+      "trim": "#101014",
+      "ink": "#101014"
+    },
+    "desc": "Yellow home shirt with black shoulders and trim.",
+    "image": ""
+  },
+  {
+    "id": "leverkusen-home",
+    "club": "Bayer Leverkusen",
+    "short": "B04",
+    "league": "bundesliga",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "halves",
+    "colors": {
+      "base": "#d0021b",
+      "second": "#101014",
+      "accent": "#f4f6fb",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Red-and-black halves with white detailing.",
+    "image": ""
+  },
+  {
+    "id": "bayern-gk",
+    "club": "Bayern München",
+    "short": "FCB",
+    "league": "bundesliga",
+    "type": "Goalkeeper",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#101014",
+      "second": "#1c1c22",
+      "accent": "#b6f24a",
+      "trim": "#b6f24a",
+      "ink": "#ffffff"
+    },
+    "desc": "Black goalkeeper shirt with lime trim and a bold collar.",
+    "image": ""
+  },
+  {
+    "id": "psg-home",
+    "club": "Paris Saint-Germain",
+    "short": "PSG",
+    "league": "ligue1",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "band",
+    "colors": {
+      "base": "#0a1a3f",
+      "second": "#d81e3f",
+      "accent": "#f4f6fb",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Navy home shirt with the signature red centre band.",
+    "image": ""
+  },
+  {
+    "id": "marseille-away",
+    "club": "Olympique de Marseille",
+    "short": "OM",
+    "league": "ligue1",
+    "type": "Away",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#f4f6fb",
+      "second": "#e6ecf5",
+      "accent": "#2ea3dd",
+      "trim": "#14213d",
+      "ink": "#16233f"
+    },
+    "desc": "White away shirt with sky-blue trim.",
+    "image": ""
+  },
+  {
+    "id": "morocco-home",
+    "club": "Morocco",
+    "short": "MAR",
+    "league": "national",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#c8102e",
+      "second": "#a50d26",
+      "accent": "#0f7a4f",
+      "trim": "#0f7a4f",
+      "ink": "#ffffff"
+    },
+    "desc": "Red home shirt with green trim - the Atlas Lions colours.",
+    "image": ""
+  },
+  {
+    "id": "brazil-home",
+    "club": "Brazil",
+    "short": "BRA",
+    "league": "national",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#f7d117",
+      "second": "#e3bd08",
+      "accent": "#0f7a4f",
+      "trim": "#0f7a4f",
+      "ink": "#0f4a2f"
+    },
+    "desc": "Canary-yellow home shirt with green trim.",
+    "image": ""
+  },
+  {
+    "id": "argentina-home",
+    "club": "Argentina",
+    "short": "ARG",
+    "league": "national",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "stripes",
+    "colors": {
+      "base": "#74c0e8",
+      "second": "#f4f6fb",
+      "accent": "#f2c14e",
+      "trim": "#f4f6fb",
+      "ink": "#0b2a6b"
+    },
+    "desc": "Sky-blue and white stripes with gold accents.",
+    "image": ""
+  },
+  {
+    "id": "france-away",
+    "club": "France",
+    "short": "FRA",
+    "league": "national",
+    "type": "Away",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#f4f6fb",
+      "second": "#e6ecf5",
+      "accent": "#14213d",
+      "trim": "#14213d",
+      "ink": "#16233f"
+    },
+    "desc": "Clean white away shirt with navy trim.",
+    "image": ""
+  },
+  {
+    "id": "portugal-home",
+    "club": "Portugal",
+    "short": "POR",
+    "league": "national",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#b3122f",
+      "second": "#8f0c24",
+      "accent": "#0f7a4f",
+      "trim": "#f2c14e",
+      "ink": "#ffffff"
+    },
+    "desc": "Deep red home shirt with green and gold trim.",
+    "image": ""
+  },
+  {
+    "id": "morocco-gk",
+    "club": "Morocco",
+    "short": "MAR",
+    "league": "national",
+    "type": "Goalkeeper",
+    "season": "2026/27",
+    "pattern": "gradient",
+    "colors": {
+      "base": "#0d1b2a",
+      "second": "#1e3a5f",
+      "accent": "#f2c14e",
+      "trim": "#f2c14e",
+      "ink": "#ffffff"
+    },
+    "desc": "Dark goalkeeper shirt with gold trim.",
+    "image": ""
+  },
+  {
+    "id": "raja-home",
+    "club": "Raja CA",
+    "short": "RCA",
+    "league": "botola",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "hoops",
+    "colors": {
+      "base": "#0f7a4f",
+      "second": "#f4f6fb",
+      "accent": "#f2c14e",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "Green-and-white hoops with gold trim.",
+    "image": ""
+  },
+  {
+    "id": "wydad-home",
+    "club": "Wydad AC",
+    "short": "WAC",
+    "league": "botola",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#c8102e",
+      "second": "#a50d26",
+      "accent": "#f4f6fb",
+      "trim": "#f4f6fb",
+      "ink": "#ffffff"
+    },
+    "desc": "All-red home shirt with white trim.",
+    "image": ""
+  },
+  {
+    "id": "rs-berkane-home",
+    "club": "RS Berkane",
+    "short": "RSB",
+    "league": "botola",
+    "type": "Home",
+    "season": "2026/27",
+    "pattern": "plain",
+    "colors": {
+      "base": "#f08a24",
+      "second": "#d97512",
+      "accent": "#101014",
+      "trim": "#101014",
+      "ink": "#101014"
+    },
+    "desc": "Orange home shirt with black trim.",
+    "image": ""
+  }
+]
+</script>
+
+<script src="config.js"></script>
+<script>
+window.PRIME_CONFIG = (function () {
+  var defaults = {
+    supabaseUrl: 'https://gtgxdofambhtacgfuxpj.supabase.co',
+    supabaseAnonKey: 'sb_publishable_WoEBiLeDVnmPrctR4jCFqA_8my6rq_f',
+    youtubeUrl: 'https://youtube.com/@matchforge-l4o'
+  };
+  var cfg = window.PRIME_CONFIG || {};
+  Object.keys(cfg).forEach(function (key) { if (cfg[key]) defaults[key] = cfg[key]; });
+  return defaults;
+})();
+</script>
 <script>
 /* ==========================================================================
    Prime Kits PES — single-file site
@@ -494,107 +1071,7 @@ const TYPES = [
 
 const SEASON = '2026/27';
 
-const KITS = [
-  { id: 'barcelona-home', club: 'FC Barcelona', short: 'BAR', league: 'laliga', type: 'Home', season: SEASON, pattern: 'stripes',
-    colors: { base: '#0b2a6b', second: '#b3122f', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Classic blaugrana stripes with a gold crest and clean white trim.' },
-  { id: 'real-madrid-home', club: 'Real Madrid', short: 'RMA', league: 'laliga', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#f4f6fb', second: '#e5eaf4', accent: '#f3c969', trim: '#1a2a4a', ink: '#16233f' },
-    desc: 'All-white home shirt with gold detailing and a deep navy collar.' },
-  { id: 'atletico-home', club: 'Atlético Madrid', short: 'ATM', league: 'laliga', type: 'Home', season: SEASON, pattern: 'stripes',
-    colors: { base: '#c8102e', second: '#f4f6fb', accent: '#1a2a4a', trim: '#1a2a4a', ink: '#ffffff' },
-    desc: 'Red-and-white stripes with navy trim and a sharp V-neck.' },
-  { id: 'sevilla-away', club: 'Sevilla FC', short: 'SEV', league: 'laliga', type: 'Away', season: SEASON, pattern: 'sash',
-    colors: { base: '#f6f7fb', second: '#c8102e', accent: '#f2c14e', trim: '#16233f', ink: '#16233f' },
-    desc: 'White away shirt crossed by a crimson sash with gold edging.' },
-  { id: 'real-betis-home', club: 'Real Betis', short: 'BET', league: 'laliga', type: 'Home', season: SEASON, pattern: 'stripes',
-    colors: { base: '#0f7a4f', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Green-and-white stripes with fine gold detailing.' },
-
-  { id: 'man-united-home', club: 'Manchester United', short: 'MUN', league: 'premier', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#c8102e', second: '#a50d26', accent: '#f6c453', trim: '#101014', ink: '#ffffff' },
-    desc: 'Deep red home shirt with gold collar trim and a black V-neck.' },
-  { id: 'arsenal-home', club: 'Arsenal', short: 'ARS', league: 'premier', type: 'Home', season: SEASON, pattern: 'sleeves',
-    colors: { base: '#c8102e', second: '#f4f6fb', accent: '#f6c453', trim: '#14213d', ink: '#ffffff' },
-    desc: 'Red body, white sleeves and gold accents - the classic Arsenal shape.' },
-  { id: 'liverpool-home', club: 'Liverpool', short: 'LIV', league: 'premier', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#b3122f', second: '#8f0c24', accent: '#f6c453', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'All-red home shirt with subtle gold trim.' },
-  { id: 'chelsea-away', club: 'Chelsea', short: 'CHE', league: 'premier', type: 'Away', season: SEASON, pattern: 'plain',
-    colors: { base: '#f2f0e6', second: '#e3e0d2', accent: '#0b3d91', trim: '#14213d', ink: '#16233f' },
-    desc: 'Cream away shirt with royal-blue trim and a navy collar.' },
-  { id: 'man-city-home', club: 'Manchester City', short: 'MCI', league: 'premier', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#7cc4e8', second: '#5fb2dc', accent: '#0b2a6b', trim: '#f4f6fb', ink: '#0b2a6b' },
-    desc: 'Sky-blue home shirt with crisp white and navy trim.' },
-  { id: 'tottenham-away', club: 'Tottenham Hotspur', short: 'TOT', league: 'premier', type: 'Away', season: SEASON, pattern: 'yoke',
-    colors: { base: '#12203f', second: '#f4f6fb', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Navy away shirt with a bright white shoulder yoke.' },
-
-  { id: 'ac-milan-home', club: 'AC Milan', short: 'MIL', league: 'seriea', type: 'Home', season: SEASON, pattern: 'stripes',
-    colors: { base: '#a80d24', second: '#101014', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Red-and-black stripes with gold trim and a white collar.' },
-  { id: 'inter-home', club: 'Inter', short: 'INT', league: 'seriea', type: 'Home', season: SEASON, pattern: 'stripes',
-    colors: { base: '#0a2a66', second: '#101014', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Navy-and-black stripes with gold accents.' },
-  { id: 'juventus-home', club: 'Juventus', short: 'JUV', league: 'seriea', type: 'Home', season: SEASON, pattern: 'stripes',
-    colors: { base: '#101014', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Black-and-white stripes, sharp and clean.' },
-  { id: 'napoli-home', club: 'Napoli', short: 'NAP', league: 'seriea', type: 'Home', season: SEASON, pattern: 'gradient',
-    colors: { base: '#4aa3d8', second: '#0b3d91', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Sky-blue gradient home shirt with a white collar.' },
-  { id: 'roma-home', club: 'AS Roma', short: 'ROM', league: 'seriea', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#8e1c2b', second: '#6f1220', accent: '#f2c14e', trim: '#f6c453', ink: '#ffffff' },
-    desc: 'Deep red home shirt with gold trim.' },
-
-  { id: 'bayern-home', club: 'Bayern München', short: 'FCB', league: 'bundesliga', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#d0021b', second: '#b00116', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Bold red home shirt with white trim.' },
-  { id: 'dortmund-home', club: 'Borussia Dortmund', short: 'BVB', league: 'bundesliga', type: 'Home', season: SEASON, pattern: 'yoke',
-    colors: { base: '#f7d117', second: '#101014', accent: '#101014', trim: '#101014', ink: '#101014' },
-    desc: 'Yellow home shirt with black shoulders and trim.' },
-  { id: 'leverkusen-home', club: 'Bayer Leverkusen', short: 'B04', league: 'bundesliga', type: 'Home', season: SEASON, pattern: 'halves',
-    colors: { base: '#d0021b', second: '#101014', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Red-and-black halves with white detailing.' },
-  { id: 'bayern-gk', club: 'Bayern München', short: 'FCB', league: 'bundesliga', type: 'Goalkeeper', season: SEASON, pattern: 'plain',
-    colors: { base: '#101014', second: '#1c1c22', accent: '#b6f24a', trim: '#b6f24a', ink: '#ffffff' },
-    desc: 'Black goalkeeper shirt with lime trim and a bold collar.' },
-
-  { id: 'psg-home', club: 'Paris Saint-Germain', short: 'PSG', league: 'ligue1', type: 'Home', season: SEASON, pattern: 'band',
-    colors: { base: '#0a1a3f', second: '#d81e3f', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Navy home shirt with the signature red centre band.' },
-  { id: 'marseille-away', club: 'Olympique de Marseille', short: 'OM', league: 'ligue1', type: 'Away', season: SEASON, pattern: 'plain',
-    colors: { base: '#f4f6fb', second: '#e6ecf5', accent: '#2ea3dd', trim: '#14213d', ink: '#16233f' },
-    desc: 'White away shirt with sky-blue trim.' },
-
-  { id: 'morocco-home', club: 'Morocco', short: 'MAR', league: 'national', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#c8102e', second: '#a50d26', accent: '#0f7a4f', trim: '#0f7a4f', ink: '#ffffff' },
-    desc: 'Red home shirt with green trim - the Atlas Lions colours.' },
-  { id: 'brazil-home', club: 'Brazil', short: 'BRA', league: 'national', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#f7d117', second: '#e3bd08', accent: '#0f7a4f', trim: '#0f7a4f', ink: '#0f4a2f' },
-    desc: 'Canary-yellow home shirt with green trim.' },
-  { id: 'argentina-home', club: 'Argentina', short: 'ARG', league: 'national', type: 'Home', season: SEASON, pattern: 'stripes',
-    colors: { base: '#74c0e8', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#0b2a6b' },
-    desc: 'Sky-blue and white stripes with gold accents.' },
-  { id: 'france-away', club: 'France', short: 'FRA', league: 'national', type: 'Away', season: SEASON, pattern: 'plain',
-    colors: { base: '#f4f6fb', second: '#e6ecf5', accent: '#14213d', trim: '#14213d', ink: '#16233f' },
-    desc: 'Clean white away shirt with navy trim.' },
-  { id: 'portugal-home', club: 'Portugal', short: 'POR', league: 'national', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#b3122f', second: '#8f0c24', accent: '#0f7a4f', trim: '#f2c14e', ink: '#ffffff' },
-    desc: 'Deep red home shirt with green and gold trim.' },
-  { id: 'morocco-gk', club: 'Morocco', short: 'MAR', league: 'national', type: 'Goalkeeper', season: SEASON, pattern: 'gradient',
-    colors: { base: '#0d1b2a', second: '#1e3a5f', accent: '#f2c14e', trim: '#f2c14e', ink: '#ffffff' },
-    desc: 'Dark goalkeeper shirt with gold trim.' },
-
-  { id: 'raja-home', club: 'Raja CA', short: 'RCA', league: 'botola', type: 'Home', season: SEASON, pattern: 'hoops',
-    colors: { base: '#0f7a4f', second: '#f4f6fb', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'Green-and-white hoops with gold trim.' },
-  { id: 'wydad-home', club: 'Wydad AC', short: 'WAC', league: 'botola', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#c8102e', second: '#a50d26', accent: '#f4f6fb', trim: '#f4f6fb', ink: '#ffffff' },
-    desc: 'All-red home shirt with white trim.' },
-  { id: 'rs-berkane-home', club: 'RS Berkane', short: 'RSB', league: 'botola', type: 'Home', season: SEASON, pattern: 'plain',
-    colors: { base: '#f08a24', second: '#d97512', accent: '#101014', trim: '#101014', ink: '#101014' },
-    desc: 'Orange home shirt with black trim.' }
-];
+let KITS = [];
 
 const SHIRT_PATH = 'M250 36 C238 36 228 40 219 46 L200 58 L26 236 C18 246 20 260 30 266 L100 314 C108 320 120 318 126 310 L140 294 L128 600 C128 610 134 616 144 616 L456 616 C466 616 472 610 472 600 L460 294 L474 310 C480 318 492 320 500 314 L570 266 C580 260 582 246 574 236 L400 58 L381 46 C372 40 362 36 350 36 C332 66 268 66 250 36 Z';
 
@@ -739,10 +1216,10 @@ function kitBase(kit) {
   return 'prime-kits-' + kit.id + '-' + kit.season.replace(/\//g, '');
 }
 
-function makeReadme(kit) {
+function makeReadme(kit, photoFile) {
   const today = new Date().toISOString().slice(0, 10);
   const base = kitBase(kit);
-  return [
+  const lines = [
     'PRIME KITS PES - ' + kit.club + ' ' + kit.type + ' kit (' + kit.season + ')',
     '==================================================',
     '',
@@ -752,7 +1229,10 @@ function makeReadme(kit) {
     '',
     'FILES',
     '  ' + base + '.svg   scalable, fully editable vector artwork',
-    '  ' + base + '.png   transparent 1200 x 1320 mockup',
+    '  ' + base + '.png   transparent 1200 x 1320 mockup'
+  ];
+  if (photoFile) lines.push('  ' + photoFile + '   original uploaded photo');
+  lines.push(
     '  README.txt           this file',
     '',
     'HOW TO USE',
@@ -771,7 +1251,8 @@ function makeReadme(kit) {
     '',
     'Prime Kits PES - youtube.com/@matchforge-l4o',
     ''
-  ].join('\r\n');
+  );
+  return lines.join('\r\n');
 }
 
 /* CRC32 + store-only ZIP (no dependencies) */
@@ -892,11 +1373,108 @@ function zipStore(files) {
   const state = { league: 'all', type: 'all', q: '', favOnly: false };
   let favorites = new Set();
   let currentKit = null;
+  const CFG = window.PRIME_CONFIG || {};
+  let SITE = CFG;
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-    if (Array.isArray(saved)) { favorites = new Set(saved.filter(function (id) { return KITS.some(function (k) { return k.id === id; }); })); }
-  } catch (err) { favorites = new Set(); }
+  function normalizeKit(raw) {
+    const kit = Object.assign({}, raw);
+    kit.colors = Object.assign({ base: '#1b2a4a', second: '#0b1424', accent: '#f2c14e', trim: '#f4f6fb', ink: '#ffffff' }, raw.colors || {});
+    kit.season = kit.season || SEASON;
+    kit.pattern = kit.pattern || 'plain';
+    kit.short = kit.short || String(kit.club || '').slice(0, 3).toUpperCase();
+    kit.image = String(kit.image || '').trim();
+    return kit;
+  }
+
+  function supabaseBase() {
+    return String(CFG.supabaseUrl || '').replace(/\/+$/, '');
+  }
+
+  function supabaseReady() {
+    return !!(supabaseBase() && CFG.supabaseAnonKey);
+  }
+
+  function supabaseHeaders(token) {
+    return {
+      apikey: CFG.supabaseAnonKey,
+      Authorization: 'Bearer ' + (token || CFG.supabaseAnonKey)
+    };
+  }
+
+  function rowToKit(row) {
+    return normalizeKit({
+      id: row.id,
+      club: row.club,
+      short: row.short,
+      league: row.league,
+      type: row.type,
+      season: row.season,
+      pattern: row.pattern,
+      colors: row.colors || {},
+      desc: row.description || row.desc || '',
+      image: row.image_url || row.image || ''
+    });
+  }
+
+  async function fetchSupabaseKits() {
+    if (!supabaseReady()) return null;
+    try {
+      const url = supabaseBase() + '/rest/v1/kits?select=*&published=eq.true&order=sort_order.asc,created_at.asc';
+      const res = await fetch(url, { headers: supabaseHeaders(), cache: 'no-store' });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      if (!Array.isArray(rows)) return null;
+      const kits = rows.map(rowToKit).filter(function (k) { return k && k.id && k.club; });
+      return kits.length ? kits : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  async function loadData() {
+    let seed = [];
+    try { seed = JSON.parse($('#kitsSeed').textContent); } catch (err) { seed = []; }
+    KITS = (Array.isArray(seed) ? seed : []).map(normalizeKit);
+  }
+
+  function loadFavorites() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      if (Array.isArray(saved)) {
+        favorites = new Set(saved.filter(function (id) {
+          return KITS.some(function (k) { return k.id === id; });
+        }));
+      }
+    } catch (err) {
+      favorites = new Set();
+    }
+  }
+
+  function applySite() {
+    const cfg = CFG || {};
+    if (cfg.youtubeUrl) {
+      $$('[data-youtube]').forEach(function (a) { a.href = cfg.youtubeUrl; });
+    }
+    ['eyebrow', 'lede', 'supportText'].forEach(function (key) {
+      if (!cfg[key]) return;
+      const el = $('[data-site="' + key + '"]');
+      if (el) el.textContent = cfg[key];
+    });
+  }
+
+  function imagePath(kit) {
+    let src = String(kit.image || '').trim();
+    if (!src) return '';
+    if (/^https?:\/\//i.test(src)) return src;
+    return src.replace(/^\/+/, '');
+  }
+
+  function photoHTML(kit, cls) {
+    const src = imagePath(kit);
+    if (!src) return '';
+    return '<img class="' + cls + '" src="' + esc(src) + '" alt="' + esc(kit.club) + ' ' + esc(kit.type) +
+      ' kit photo" loading="lazy" decoding="async" onerror="this.style.display=&#39;none&#39;">';
+  }
 
   function saveFavorites() {
     try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favorites))); } catch (err) { /* storage blocked */ }
@@ -970,9 +1548,23 @@ function zipStore(files) {
       const png = await renderPNG(kit);
       const files = [
         { name: base + '.svg', data: encoder.encode(kitSVG(kit)) },
-        { name: base + '.png', data: new Uint8Array(await png.arrayBuffer()) },
-        { name: 'README.txt', data: encoder.encode(makeReadme(kit)) }
+        { name: base + '.png', data: new Uint8Array(await png.arrayBuffer()) }
       ];
+      let photoFile = '';
+      const src = imagePath(kit);
+      if (src) {
+        try {
+          const res = await fetch(src);
+          if (res.ok) {
+            const buf = new Uint8Array(await res.arrayBuffer());
+            if (buf.length) {
+              photoFile = 'photo-' + (src.split('/').pop() || 'image.jpg');
+              files.push({ name: photoFile, data: buf });
+            }
+          }
+        } catch (err) { photoFile = ''; }
+      }
+      files.push({ name: 'README.txt', data: encoder.encode(makeReadme(kit, photoFile)) });
       downloadBlob(zipStore(files), base + '.zip');
       toast('ZIP downloaded \u2014 check your downloads folder', 'ok');
     } catch (err) {
@@ -997,6 +1589,8 @@ function zipStore(files) {
   }
 
   function buildChips() {
+    leagueChips.innerHTML = '';
+    typeChips.innerHTML = '';
     LEAGUES.forEach(function (league) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1026,10 +1620,10 @@ function zipStore(files) {
 
   function cardHTML(kit, index) {
     const saved = favorites.has(kit.id);
-    return '<article class="card" style="animation-delay:' + Math.min(index, 10) * 22 + 'ms">' +
+    return '<article class="card">' +
       '<div class="thumb-wrap">' +
         '<button class="thumb" type="button" data-open="' + kit.id + '" aria-label="Open ' + esc(kit.club) + ' ' + esc(kit.type) + ' kit details">' +
-          kitSVG(kit) +
+          kitSVG(kit) + photoHTML(kit, 'shot') +
         '</button>' +
         '<span class="badge">' + esc(kit.type) + '</span>' +
         '<button class="fav" type="button" data-fav="' + kit.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? 'Remove from saved' : 'Save') + ' ' + esc(kit.club) + ' kit">&#9829;</button>' +
@@ -1111,8 +1705,21 @@ function zipStore(files) {
     if (!kit) return;
     currentKit = kit;
 
-    dialogArt.querySelector('svg') && dialogArt.querySelector('svg').remove();
-    dialogArt.insertAdjacentHTML('beforeend', kitSVG(kit));
+    const art = dialogArt.querySelector('.shot, svg');
+    if (art) art.remove();
+    const photo = imagePath(kit);
+    if (photo) {
+      dialogArt.insertAdjacentHTML('beforeend', '<img class="shot dialog-shot" src="' + esc(photo) + '" alt="' + esc(kit.club) + ' ' + esc(kit.type) + ' kit photo">');
+      const img = dialogArt.querySelector('.dialog-shot');
+      if (img) {
+        img.addEventListener('error', function () {
+          img.remove();
+          dialogArt.insertAdjacentHTML('beforeend', kitSVG(kit));
+        });
+      }
+    } else {
+      dialogArt.insertAdjacentHTML('beforeend', kitSVG(kit));
+    }
 
     const saved = favorites.has(kit.id);
     dialogInfo.innerHTML =
@@ -1133,6 +1740,7 @@ function zipStore(files) {
       '<span class="sw-lab">' + [kit.colors.base, kit.colors.second, kit.colors.accent, kit.colors.trim].join(' &middot; ') + '</span>' +
       '<div class="dl-label">What you get</div>' +
       '<ul class="includes">' +
+        (photo ? '<li>Your uploaded photo &mdash; original file in the ZIP</li>' : '') +
         '<li>Scalable SVG artwork &mdash; editable colours and details</li>' +
         '<li>Transparent PNG mockup, 1200 &times; 1320 px</li>' +
         '<li>README with PES / eFootball usage notes and terms</li>' +
@@ -1144,7 +1752,7 @@ function zipStore(files) {
       '</div>' +
       '<button class="copy" type="button" data-copy>Copy share link</button> ' +
       '<button class="copy" type="button" data-fav-dialog aria-pressed="' + saved + '">' + (saved ? '&#9829; Saved' : '&#9825; Save kit') + '</button>' +
-      '<p class="fine">These are concept mockups, not UV-mapped game textures. Use the SVG to build your own texture, and test in-game with your exact game version and patch.</p>';
+      '<p class="fine">' + (photo ? 'The photo is your uploaded image; the SVG/PNG are generated concept art. ' : 'These are concept mockups, not UV-mapped game textures. ') + 'Use the SVG to build your own texture, and test in-game with your exact game version and patch.</p>';
 
     if (typeof dialog.showModal === 'function') {
       if (!dialog.open) dialog.showModal();
@@ -1275,17 +1883,39 @@ function zipStore(files) {
   });
 
   /* boot */
-  $('#statKits').textContent = String(KITS.length);
-  $('#statLeagues').textContent = String(LEAGUES.length - 1);
-  $$('[data-hero-kit]').forEach(function (el) {
-    const kit = KITS.filter(function (k) { return k.id === el.dataset.heroKit; })[0];
-    if (kit) el.innerHTML = kitSVG(kit);
-  });
-  buildChips();
-  render();
+  function paint() {
+    $('#statKits').textContent = String(KITS.length);
+    $('#statLeagues').textContent = String(LEAGUES.length - 1);
 
-  const deepLink = location.hash.match(/^#kit-(.+)$/);
-  if (deepLink) setTimeout(function () { openKit(deepLink[1]); }, 60);
+    $$('[data-hero-kit]').forEach(function (el) {
+      let kit = KITS.filter(function (k) { return k.id === el.dataset.heroKit; })[0];
+      if (!kit) kit = KITS.filter(function (k) { return !k.image; })[0] || KITS[0];
+      el.innerHTML = kit ? kitSVG(kit) : '';
+    });
+
+    buildChips();
+    render();
+  }
+
+  async function boot() {
+    await loadData();
+    loadFavorites();
+    paint();
+
+    const remote = await fetchSupabaseKits();
+    if (remote) {
+      KITS = remote;
+      loadFavorites();
+      paint();
+    }
+
+    applySite();
+
+    const deepLink = location.hash.match(/^#kit-(.+)$/);
+    if (deepLink) setTimeout(function () { openKit(deepLink[1]); }, 60);
+  }
+
+  boot();
 })();
 </script>
 </body>

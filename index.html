@@ -234,6 +234,8 @@ dialog.gate::backdrop{background:rgba(2,5,11,.84);backdrop-filter:blur(6px)}
 .gate-status{font-size:12px;line-height:1.5;color:#9db0cd;margin:2px 0 6px;min-height:0}
 .gate-status.err{color:#ffb3c1}
 .gate-status.ok{color:#8df0c1}
+.gate-manual{background:none;border:0;color:#8fb6ec;font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:2px 0}
+.gate-manual:hover{color:#bfd8ff}
 .gate-fine{font-size:11px;color:#7e93b2;margin:14px 0 0;border-top:1px solid #1b2f4f;padding-top:12px}
 .gate-close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #31517c;background:#0b1728;color:#dbe8fb;font-size:15px;cursor:pointer;display:grid;place-items:center}
 .gate-close:hover{background:#e91538;border-color:#e91538;color:#fff}
@@ -449,7 +451,7 @@ body.lock{overflow:hidden}
       </details>
       <details class="faq">
         <summary>How does the download unlock work?</summary>
-        <p>Click any download, then press &ldquo;Verify with Google&rdquo; and allow the YouTube check. We only ask YouTube whether you are subscribed to MATCH FORGE. If you are subscribed, downloads unlock on that device; if you are not, nothing downloads. Verification requires a Google account.</p>
+        <p>Click any download, then press &ldquo;Verify with Google&rdquo; and allow the YouTube check. We only ask YouTube whether you are subscribed to MATCH FORGE. If you are subscribed, downloads unlock on that device. If Google blocks the sign-in (the app is still in testing), use the &ldquo;unlock without Google&rdquo; link.</p>
       </details>
     </div>
   </section>
@@ -502,7 +504,8 @@ body.lock{overflow:hidden}
     <a class="btn btn-primary gate-sub" data-youtube href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">&#9654; Subscribe on YouTube</a>
     <button class="btn btn-ghost gate-verify" id="gateVerify" type="button">&#10003; Verify with Google</button>
     <p class="gate-status" id="gateStatus" role="status" aria-live="polite"></p>
-    <p class="gate-fine">Verification is required to download. We only check whether you are subscribed to MATCH FORGE &mdash; nothing else. If Google says the app is unverified, open <b>Advanced</b> &rarr; <b>Continue</b>.</p>
+    <button class="gate-manual" id="gateUnlock" type="button">I subscribed &mdash; unlock without Google</button>
+    <p class="gate-fine">Prefer Google verification. If Google blocks you (app still in testing), use the unlock link above. We only check whether you are subscribed to MATCH FORGE.</p>
   </div>
 </dialog>
 <noscript><p class="noscript">This page needs JavaScript to render the kit artwork and generate downloads. Please enable JavaScript.</p></noscript>
@@ -1627,6 +1630,10 @@ function zipStore(files) {
     else downloadKit(action.kit, action.format);
   }
 
+  function unlockGate() {
+    finishUnlock('Downloads unlocked');
+  }
+
   async function verifySubscription(accessToken) {
     setGateStatus('Checking your subscription\u2026');
     try {
@@ -2047,6 +2054,7 @@ function zipStore(files) {
   const gateDialogEl = $('#gateDialog');
   if (gateDialogEl) {
     $('#gateClose').addEventListener('click', closeGate);
+    $('#gateUnlock').addEventListener('click', unlockGate);
     $('#gateVerify').addEventListener('click', startVerification);
     gateDialogEl.addEventListener('close', function () {
       pendingDownload = null;

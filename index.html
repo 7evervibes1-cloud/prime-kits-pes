@@ -1098,7 +1098,7 @@ window.PRIME_CONFIG = (function () {
 /* --- pure helpers start --- */
 const encoder = new TextEncoder();
 
-const LEAGUES = [
+let LEAGUES = [
   { key: 'all',        name: 'All kits' },
   { key: 'laliga',     name: 'La Liga' },
   { key: 'premier',    name: 'Premier League' },
@@ -1486,6 +1486,27 @@ function zipStore(files) {
     }
   }
 
+  async function fetchSupabaseLeagues() {
+    if (!supabaseReady()) return null;
+    try {
+      const url = supabaseBase() + '/rest/v1/leagues?select=*&order=sort_order.asc,name.asc';
+      const res = await fetch(url, { headers: supabaseHeaders(), cache: 'no-store' });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function mergeKitLeagues() {
+    KITS.forEach(function (kit) {
+      if (!LEAGUES.some(function (league) { return league.key === kit.league; })) {
+        LEAGUES.push({ key: kit.league, name: kit.league });
+      }
+    });
+  }
+
   async function loadData() {
     let seed = [];
     try { seed = JSON.parse($('#kitsSeed').textContent); } catch (err) { seed = []; }
@@ -1801,7 +1822,9 @@ function zipStore(files) {
   function buildChips() {
     leagueChips.innerHTML = '';
     typeChips.innerHTML = '';
-    LEAGUES.forEach(function (league) {
+    LEAGUES.filter(function (league) {
+      return league.key === 'all' || countForLeague(league.key) > 0;
+    }).forEach(function (league) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
@@ -2151,14 +2174,24 @@ function zipStore(files) {
     await loadData();
     loadFavorites();
     initHeroPhoto();
+    mergeKitLeagues();
     paint();
 
     const remote = await fetchSupabaseKits();
     if (remote) {
       KITS = remote;
       loadFavorites();
-      paint();
     }
+    mergeKitLeagues();
+
+    const remoteLeagues = await fetchSupabaseLeagues();
+    if (remoteLeagues && remoteLeagues.length) {
+      LEAGUES = [{ key: 'all', name: 'All kits' }].concat(remoteLeagues.map(function (row) {
+        return { key: row.id, name: row.name };
+      }));
+    }
+    mergeKitLeagues();
+    paint();
 
     applySite();
 

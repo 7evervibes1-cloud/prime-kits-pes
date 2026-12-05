@@ -65,6 +65,7 @@ button{font:inherit;cursor:pointer}
 .page{padding:26px 0 70px}
 .headline{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
 .headline h1{font-size:clamp(24px,3vw,30px);margin:0;letter-spacing:-.02em}
+.headline-actions{display:flex;gap:8px;flex-wrap:wrap}
 .headline p{margin:5px 0 0;color:var(--muted);font-size:13px}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .stat{background:#0a1424;border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:12px;color:var(--muted)}
@@ -93,6 +94,9 @@ button{font:inherit;cursor:pointer}
 .row-pub.off i{background:#7d90ad}
 .empty{border:1px dashed #2c4a76;border-radius:14px;padding:46px 20px;text-align:center;color:var(--muted);font-size:14px}
 .empty b{display:block;color:#e7efff;font-size:16px;margin-bottom:4px}
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0a1424;border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.lg-row b{font-size:14px}
+.lg-row small{display:block;color:var(--muted2);font-size:11.5px;margin-top:2px}
 
 /* editor */
 dialog.editor{border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#0e1a2d,#070d18);color:var(--ink);width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 28px);box-shadow:0 40px 120px rgba(0,0,0,.8);border:1px solid #274366;overflow:hidden}
@@ -199,7 +203,10 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
         <h1>الكيتات</h1>
         <p>أي تعديل كيتكتب دغيا فـ Supabase و كيبان فـ الموقع.</p>
       </div>
-      <button class="btn btn-primary" id="newBtn" type="button">＋ كيت جديد</button>
+      <div class="headline-actions">
+        <button class="btn" id="leaguesBtn" type="button">الدوريات</button>
+        <button class="btn btn-primary" id="newBtn" type="button">＋ كيت جديد</button>
+      </div>
     </div>
 
     <div class="stats">
@@ -340,6 +347,31 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
 
 <div class="toasts" id="toasts"></div>
 
+<dialog class="editor" id="leaguesDialog" aria-labelledby="leaguesTitle">
+  <div class="editor-head">
+    <h2 id="leaguesTitle">الدوريات</h2>
+    <button class="btn btn-sm" type="button" id="closeLeagues" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="editor-body">
+    <div id="leaguesList" class="list"></div>
+    <div class="section-title">زيد دوري جديد</div>
+    <div class="grid2">
+      <div class="field">
+        <label for="lg-name">الاسم</label>
+        <input id="lg-name" placeholder="مثال: Botola 2">
+      </div>
+      <div class="field">
+        <label for="lg-id">المعرّف (ID)</label>
+        <input id="lg-id" placeholder="botola2" pattern="[a-z0-9\-]+">
+        <p class="hint">حروف صغيرة، أرقام و - فقط.</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="addLeague" type="button">＋ زيد الدوري</button>
+    <p class="hint" id="leagueState" style="margin-top:10px"></p>
+    <p class="hint hidden" id="leagueWarn" style="margin-top:10px;color:#ffb3c1">باش تفعّل إدارة الدوريات، شغّل <b>supabase/003-leagues.sql</b> فـ SQL Editor.</p>
+  </div>
+</dialog>
+
 <script src="config.js"></script>
 <script>
 window.PRIME_CONFIG = (function () {
@@ -369,6 +401,17 @@ window.PRIME_CONFIG = (function () {
   var session = null;
   try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { session = null; }
   var kits = [];
+  var leagues = [];
+  var hasLeaguesTable = true;
+  var DEFAULT_LEAGUES = [
+    { id: 'laliga', name: 'La Liga' },
+    { id: 'premier', name: 'Premier League' },
+    { id: 'seriea', name: 'Serie A' },
+    { id: 'bundesliga', name: 'Bundesliga' },
+    { id: 'ligue1', name: 'Ligue 1' },
+    { id: 'national', name: 'National teams' },
+    { id: 'botola', name: 'Botola Pro' }
+  ];
   var editingId = null;
   var pendingImage = '';
   var pendingDownloadUrl = '';
@@ -526,6 +569,104 @@ window.PRIME_CONFIG = (function () {
     return null;
   }
 
+  async function loadLeagues() {
+    hasLeaguesTable = true;
+    try {
+      var rows = await api('/rest/v1/leagues?select=*&order=sort_order.asc,name.asc');
+      leagues = Array.isArray(rows) ? rows : [];
+    } catch (err) {
+      leagues = [];
+      hasLeaguesTable = false;
+    }
+    fillLeagueSelect();
+    renderLeagues();
+  }
+
+  function leagueList() {
+    return leagues.length ? leagues : DEFAULT_LEAGUES;
+  }
+
+  function leagueLabel(id) {
+    var row = leagueList().filter(function (league) { return league.id === id; })[0];
+    return row ? row.name : id;
+  }
+
+  function fillLeagueSelect(selected) {
+    var select = $('#f-league');
+    if (!select) return;
+    var list = leagueList();
+    var current = selected || select.value || '';
+    select.innerHTML = '';
+    list.forEach(function (league) {
+      var option = document.createElement('option');
+      option.value = league.id;
+      option.textContent = league.name;
+      select.appendChild(option);
+    });
+    if (current && !list.some(function (league) { return league.id === current; })) {
+      var extra = document.createElement('option');
+      extra.value = current;
+      extra.textContent = current;
+      select.appendChild(extra);
+    }
+    if (current) select.value = current;
+  }
+
+  function renderLeagues() {
+    var list = $('#leaguesList');
+    if (!list) return;
+    list.innerHTML = leagueList().map(function (league) {
+      var used = kits.filter(function (kit) { return kit.league === league.id; }).length;
+      return '<div class="lg-row">' +
+        '<div><b>' + esc(league.name) + '</b><small>' + esc(league.id) + ' &middot; ' + used + ' kits</small></div>' +
+        '<button class="btn btn-sm btn-danger" type="button" data-lgdel="' + esc(league.id) + '">حذف</button>' +
+      '</div>';
+    }).join('');
+    var warn = $('#leagueWarn');
+    if (warn) warn.classList.toggle('hidden', hasLeaguesTable);
+    var addBtn = $('#addLeague');
+    if (addBtn) addBtn.disabled = !hasLeaguesTable;
+  }
+
+  async function addLeague() {
+    if (!hasLeaguesTable) { toast('شغّل 003-leagues.sql الأول', 'err'); return; }
+    var name = $('#lg-name').value.trim();
+    var id = $('#lg-id').value.trim() || slugify(name);
+    if (!name) { toast('دخل سميّة الدوري', 'err'); $('#lg-name').focus(); return; }
+    if (!/^[a-z0-9\-]+$/.test(id)) { toast('المعرّف خاصو حروف صغيرة، أرقام و - فقط', 'err'); $('#lg-id').focus(); return; }
+    if (leagueList().some(function (league) { return league.id === id; })) { toast('هاد المعرّف مستعمل من قبل', 'err'); $('#lg-id').focus(); return; }
+    var maxOrder = leagues.reduce(function (max, league) { return Math.max(max, league.sort_order || 0); }, 0);
+    try {
+      await api('/rest/v1/leagues?on_conflict=id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify({ id: id, name: name, sort_order: maxOrder + 1 })
+      });
+      $('#lg-name').value = '';
+      $('#lg-id').value = '';
+      delete $('#lg-id').dataset.touched;
+      await loadLeagues();
+      fillLeagueSelect(id);
+      toast('تمت إضافة الدوري', 'ok');
+    } catch (err) {
+      toast('ما قدرناش نزيدو: ' + err.message, 'err');
+    }
+  }
+
+  async function deleteLeague(id) {
+    if (!hasLeaguesTable) return;
+    var used = kits.filter(function (kit) { return kit.league === id; }).length;
+    if (used > 0) { toast('ما تقدرش تحذف دوري فيه ' + used + ' كيت', 'err'); return; }
+    if (!window.confirm('حذف الدوري "' + id + '"؟')) return;
+    try {
+      await api('/rest/v1/leagues?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
+      await loadLeagues();
+      toast('تم حذف الدوري', 'ok');
+    } catch (err) {
+      toast('ما قدرناش نحذفو: ' + err.message, 'err');
+    }
+  }
+
   /* ---------- render ---------- */
   function render() {
     var q = $('#search').value.trim().toLowerCase();
@@ -551,7 +692,7 @@ window.PRIME_CONFIG = (function () {
         '<div class="row-main">' +
           '<div class="row-title"><h3>' + esc(kit.club) + '</h3>' +
             '<span class="tag">' + esc(kit.type) + '</span>' +
-            '<span class="tag">' + esc(kit.league) + '</span>' +
+            '<span class="tag">' + esc(leagueLabel(kit.league)) + '</span>' +
             (kit.download_url ? '<span class="tag green">ملف</span>' : '') +
             (kit.published ? '' : '<span class="tag red">مخفي</span>') +
           '</div>' +
@@ -594,7 +735,7 @@ window.PRIME_CONFIG = (function () {
     $('#f-id').readOnly = !!kit;
     $('#f-short').value = kit ? (kit.short || '') : '';
     $('#f-season').value = kit ? (kit.season || '2026/27') : '2026/27';
-    $('#f-league').value = kit ? kit.league : 'laliga';
+    fillLeagueSelect(kit ? kit.league : '');
     $('#f-type').value = kit ? kit.type : 'Home';
     $('#f-pattern').value = kit ? (kit.pattern || 'plain') : 'plain';
     $('#f-desc').value = kit ? (kit.description || '') : '';
@@ -854,6 +995,7 @@ window.PRIME_CONFIG = (function () {
     try {
       await loadKits();
       await detectDownloadColumns();
+      await loadLeagues();
       setConn(true);
       toast('مرحبا ' + (session.email || ''), 'ok');
     } catch (err) {
@@ -864,6 +1006,24 @@ window.PRIME_CONFIG = (function () {
 
   $('#logoutBtn').addEventListener('click', function () { logout(false); });
   $('#newBtn').addEventListener('click', function () { openEditor(null); });
+  $('#leaguesBtn').addEventListener('click', async function () {
+    try { await loadLeagues(); } catch (err) { /* handled inside */ }
+    var dialogEl = $('#leaguesDialog');
+    if (dialogEl && typeof dialogEl.showModal === 'function') dialogEl.showModal();
+  });
+  $('#closeLeagues').addEventListener('click', function () {
+    var dialogEl = $('#leaguesDialog');
+    if (dialogEl && dialogEl.open) dialogEl.close();
+  });
+  $('#addLeague').addEventListener('click', addLeague);
+  $('#lg-name').addEventListener('input', function () {
+    if (!$('#lg-id').dataset.touched) $('#lg-id').value = slugify(this.value);
+  });
+  $('#lg-id').addEventListener('input', function () { $('#lg-id').dataset.touched = '1'; });
+  $('#leaguesList').addEventListener('click', function (event) {
+    var del = event.target.closest('[data-lgdel]');
+    if (del) deleteLeague(del.getAttribute('data-lgdel'));
+  });
   $('#closeBtn').addEventListener('click', closeEditor);
   $('#cancelBtn').addEventListener('click', closeEditor);
   $('#deleteBtn').addEventListener('click', removeKit);
@@ -945,6 +1105,7 @@ window.PRIME_CONFIG = (function () {
     setConn(true);
     loadKits()
       .then(function () { return detectDownloadColumns(); })
+      .then(function () { return loadLeagues(); })
       .catch(function (err) {
         toast(err.message, 'err');
         setConn(false);

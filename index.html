@@ -227,6 +227,12 @@ dialog.gate::backdrop{background:rgba(2,5,11,.84);backdrop-filter:blur(6px)}
 .gate-card p{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0 0 18px}
 .gate-sub{width:100%;margin-bottom:8px}
 .gate-unlock{width:100%}
+.gate-verify{width:100%;margin-bottom:6px}
+.gate-status{font-size:12px;line-height:1.5;color:#9db0cd;margin:2px 0 6px;min-height:0}
+.gate-status.err{color:#ffb3c1}
+.gate-status.ok{color:#8df0c1}
+.gate-manual{background:none;border:0;color:#8fb6ec;font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:2px 0}
+.gate-manual:hover{color:#bfd8ff}
 .gate-fine{font-size:11px;color:#7e93b2;margin:14px 0 0;border-top:1px solid #1b2f4f;padding-top:12px}
 .gate-close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #31517c;background:#0b1728;color:#dbe8fb;font-size:15px;cursor:pointer;display:grid;place-items:center}
 .gate-close:hover{background:#e91538;border-color:#e91538;color:#fff}
@@ -493,7 +499,9 @@ body.lock{overflow:hidden}
     <h2 id="gateTitle">Unlock your download</h2>
     <p>Subscribe to <b>MATCH FORGE</b> on YouTube to unlock the kit downloads. One click keeps every kit free.</p>
     <a class="btn btn-primary gate-sub" data-youtube href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">&#9654; Subscribe on YouTube</a>
-    <button class="btn btn-ghost gate-unlock" id="gateUnlock" type="button">I subscribed &mdash; unlock</button>
+    <button class="btn btn-ghost gate-verify" id="gateVerify" type="button">&#10003; Verify with Google</button>
+    <p class="gate-status" id="gateStatus" role="status" aria-live="polite"></p>
+    <button class="gate-manual" id="gateUnlock" type="button">I subscribed &mdash; unlock without verifying</button>
     <p class="gate-fine">No account needed. The unlock is remembered on this device. Downloads stay free &mdash; subscribing supports the channel.</p>
   </div>
 </dialog>
@@ -1069,6 +1077,8 @@ window.PRIME_CONFIG = (function () {
     supabaseUrl: 'https://gtgxdofambhtacgfuxpj.supabase.co',
     supabaseAnonKey: 'sb_publishable_WoEBiLeDVnmPrctR4jCFqA_8my6rq_f',
     youtubeUrl: 'https://youtube.com/@matchforge-l4o',
+    youtubeChannelId: 'UCGXirSI2BKetwc72RzA9Y4g',
+    googleClientId: '415443002011-fu4m2pssbvvt32fvdo7e96315mde9ott.apps.googleusercontent.com',
     downloadGate: true
   };
   var cfg = window.PRIME_CONFIG || {};
@@ -1550,10 +1560,43 @@ function zipStore(files) {
     return CFG.downloadGate !== false && !gateUnlocked;
   }
 
+  function setGateStatus(message, kind) {
+    const el = $('#gateStatus');
+    if (!el) return;
+    el.textContent = message || '';
+    el.className = 'gate-status' + (kind ? ' ' + kind : '');
+  }
+
+  function resetVerifyButton() {
+    const btn = $('#gateVerify');
+    if (!btn) return;
+    btn.disabled = false;
+    btn.innerHTML = '&#10003; Verify with Google';
+  }
+
+  let gisPromise = null;
+
+  function loadGis() {
+    if (window.google && window.google.accounts && window.google.accounts.oauth2) return Promise.resolve();
+    if (gisPromise) return gisPromise;
+    gisPromise = new Promise(function (resolve, reject) {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = function () { resolve(); };
+      script.onerror = function () { reject(new Error('Google sign-in could not load')); };
+      document.head.appendChild(script);
+    });
+    return gisPromise;
+  }
+
   function openGate(action) {
     pendingDownload = action;
     const gateDialog = $('#gateDialog');
     if (!gateDialog) return;
+    setGateStatus('');
+    resetVerifyButton();
     if (typeof gateDialog.showModal === 'function') {
       if (!gateDialog.open) gateDialog.showModal();
     } else {
@@ -1569,7 +1612,7 @@ function zipStore(files) {
     if (!dialog.open) document.body.classList.remove('lock');
   }
 
-  function unlockGate() {
+  function finishUnlock(message) {
     const action = pendingDownload;
     pendingDownload = null;
     gateUnlocked = true;
@@ -1577,10 +1620,69 @@ function zipStore(files) {
     const gateDialog = $('#gateDialog');
     if (gateDialog && gateDialog.open) gateDialog.close();
     if (!dialog.open) document.body.classList.remove('lock');
-    toast('Downloads unlocked', 'ok');
+    setGateStatus('');
+    toast(message, 'ok');
     if (!action) return;
     if (action.all) downloadAllSVGs();
     else downloadKit(action.kit, action.format);
+  }
+
+  function unlockGate() {
+    finishUnlock('Downloads unlocked');
+  }
+
+  async function verifySubscription(accessToken) {
+    setGateStatus('Checking your subscription\u2026');
+    try {
+      const url = 'https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&mine=true&forChannelId=' +
+        encodeURIComponent(CFG.youtubeChannelId) + '&maxResults=1';
+      const res = await fetch(url, { headers: { Authorization: 'Bearer ' + accessToken } });
+      if (!res.ok) throw new Error('YouTube API ' + res.status);
+      const data = await res.json();
+      if (data.items && data.items.length) {
+        finishUnlock('Subscribed \u2014 downloads unlocked!');
+      } else {
+        setGateStatus('No subscription found yet. Subscribe on YouTube, then verify again.', 'err');
+        resetVerifyButton();
+      }
+    } catch (err) {
+      setGateStatus('Verification failed: ' + err.message, 'err');
+      resetVerifyButton();
+    }
+  }
+
+  async function startVerification() {
+    if (!CFG.googleClientId || !CFG.youtubeChannelId) {
+      setGateStatus('Google verification is not configured.', 'err');
+      return;
+    }
+    const btn = $('#gateVerify');
+    if (btn) { btn.disabled = true; btn.textContent = 'Opening Google\u2026'; }
+    setGateStatus('');
+    try {
+      await loadGis();
+      const client = google.accounts.oauth2.initTokenClient({
+        client_id: CFG.googleClientId,
+        scope: 'https://www.googleapis.com/auth/youtube.readonly',
+        callback: function (response) {
+          if (response && response.access_token) {
+            verifySubscription(response.access_token);
+          } else {
+            setGateStatus('Google sign-in was cancelled.', 'err');
+            resetVerifyButton();
+          }
+        },
+        error_callback: function (error) {
+          const detail = error && (error.message || error.type) ? (error.message || error.type) : 'unknown';
+          setGateStatus('Google error: ' + detail, 'err');
+          resetVerifyButton();
+        }
+      });
+      client.requestAccessToken();
+    } catch (err) {
+      setGateStatus(err.message || 'Could not start Google sign-in.', 'err');
+      resetVerifyButton();
+    }
   }
 
   async function renderPNG(kit) {
@@ -1950,6 +2052,7 @@ function zipStore(files) {
   if (gateDialogEl) {
     $('#gateClose').addEventListener('click', closeGate);
     $('#gateUnlock').addEventListener('click', unlockGate);
+    $('#gateVerify').addEventListener('click', startVerification);
     gateDialogEl.addEventListener('close', function () {
       pendingDownload = null;
       if (!dialog.open) document.body.classList.remove('lock');
@@ -1957,6 +2060,10 @@ function zipStore(files) {
     gateDialogEl.addEventListener('click', function (event) {
       if (event.target === gateDialogEl) closeGate();
     });
+  }
+  if (!CFG.googleClientId) {
+    const verifyBtn = $('#gateVerify');
+    if (verifyBtn) verifyBtn.style.display = 'none';
   }
 
   qInput.addEventListener('input', function () {

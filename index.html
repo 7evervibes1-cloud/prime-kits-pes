@@ -1383,6 +1383,8 @@ function zipStore(files) {
     kit.pattern = kit.pattern || 'plain';
     kit.short = kit.short || String(kit.club || '').slice(0, 3).toUpperCase();
     kit.image = String(kit.image || '').trim();
+    kit.download = String(kit.download || '').trim();
+    kit.downloadName = String(kit.downloadName || '').trim();
     return kit;
   }
 
@@ -1412,7 +1414,9 @@ function zipStore(files) {
       pattern: row.pattern,
       colors: row.colors || {},
       desc: row.description || row.desc || '',
-      image: row.image_url || row.image || ''
+      image: row.image_url || row.image || '',
+      download: row.download_url || '',
+      downloadName: row.download_name || ''
     });
   }
 
@@ -1528,9 +1532,34 @@ function zipStore(files) {
     }
   }
 
+  function downloadExt(kit) {
+    const source = String(kit.downloadName || kit.download || '');
+    const match = /\.([a-z0-9]{2,5})(?:[?#]|$)/i.exec(source);
+    return match ? match[1].toUpperCase() : 'FILE';
+  }
+
+  async function downloadStoredFile(kit) {
+    const ext = downloadExt(kit);
+    const fallbackName = kit.id + '.' + (ext === 'FILE' ? 'rar' : ext.toLowerCase());
+    try {
+      toast('Preparing your file\u2026');
+      const res = await fetch(kit.download, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const blob = await res.blob();
+      downloadBlob(blob, kit.downloadName || fallbackName);
+      toast('Download started', 'ok');
+    } catch (err) {
+      window.open(kit.download, '_blank', 'noopener');
+    }
+  }
+
   async function downloadKit(kit, format) {
     if (!kit) return;
     const base = kitBase(kit);
+    if (kit.download && (format === 'zip' || format === 'file')) {
+      await downloadStoredFile(kit);
+      return;
+    }
     try {
       if (format === 'svg') {
         downloadBlob(new Blob([kitSVG(kit)], { type: 'image/svg+xml;charset=utf-8' }), base + '.svg');
@@ -1627,14 +1656,14 @@ function zipStore(files) {
         '</button>' +
         '<span class="badge">' + esc(kit.type) + '</span>' +
         '<button class="fav" type="button" data-fav="' + kit.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? 'Remove from saved' : 'Save') + ' ' + esc(kit.club) + ' kit">&#9829;</button>' +
-        '<button class="quick" type="button" data-quick="' + kit.id + '" aria-label="Download ' + esc(kit.club) + ' ' + esc(kit.type) + ' ZIP">&darr;</button>' +
+        '<button class="quick" type="button" data-quick="' + kit.id + '" aria-label="Download ' + esc(kit.club) + ' ' + (kit.download ? esc(downloadExt(kit)) + ' file' : 'ZIP') + '">&darr;</button>' +
       '</div>' +
       '<div class="card-body">' +
         '<h3>' + esc(kit.club) + '</h3>' +
         '<p class="meta">' + esc(leagueName(kit.league)) + ' &middot; ' + esc(kit.season) + '</p>' +
         '<div class="card-actions">' +
           '<button class="btn btn-ghost btn-sm" type="button" data-open="' + kit.id + '">View kit</button>' +
-          '<button class="btn btn-ghost btn-sm" type="button" data-quick="' + kit.id + '" aria-label="Download ' + esc(kit.club) + ' ZIP">&#8595; ZIP</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-quick="' + kit.id + '" aria-label="Download ' + esc(kit.club) + ' ' + (kit.download ? esc(downloadExt(kit)) + ' file' : 'ZIP') + '">&#8595; ' + (kit.download ? esc(downloadExt(kit)) : 'ZIP') + '</button>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -1708,6 +1737,7 @@ function zipStore(files) {
     const art = dialogArt.querySelector('.shot, svg');
     if (art) art.remove();
     const photo = imagePath(kit);
+    const file = kit.download || '';
     if (photo) {
       dialogArt.insertAdjacentHTML('beforeend', '<img class="shot dialog-shot" src="' + esc(photo) + '" alt="' + esc(kit.club) + ' ' + esc(kit.type) + ' kit photo">');
       const img = dialogArt.querySelector('.dialog-shot');
@@ -1740,19 +1770,20 @@ function zipStore(files) {
       '<span class="sw-lab">' + [kit.colors.base, kit.colors.second, kit.colors.accent, kit.colors.trim].join(' &middot; ') + '</span>' +
       '<div class="dl-label">What you get</div>' +
       '<ul class="includes">' +
+        (file ? '<li>Download file (' + downloadExt(kit) + ') &mdash; ready to use</li>' : '') +
         (photo ? '<li>Your uploaded photo &mdash; original file in the ZIP</li>' : '') +
         '<li>Scalable SVG artwork &mdash; editable colours and details</li>' +
         '<li>Transparent PNG mockup, 1200 &times; 1320 px</li>' +
         '<li>README with PES / eFootball usage notes and terms</li>' +
       '</ul>' +
       '<div class="dl-actions">' +
-        '<button class="btn btn-primary" type="button" data-dl="zip">&#8595; Download ZIP</button>' +
-        '<button class="btn btn-ghost" type="button" data-dl="png">PNG</button>' +
-        '<button class="btn btn-ghost" type="button" data-dl="svg">SVG</button>' +
+        '<button class="btn btn-primary" type="button" data-dl="zip">&#8595; ' + (file ? 'Download ' + downloadExt(kit) : 'Download ZIP') + '</button>' +
+        (file ? '' : '<button class="btn btn-ghost" type="button" data-dl="png">PNG</button>' +
+        '<button class="btn btn-ghost" type="button" data-dl="svg">SVG</button>') +
       '</div>' +
       '<button class="copy" type="button" data-copy>Copy share link</button> ' +
       '<button class="copy" type="button" data-fav-dialog aria-pressed="' + saved + '">' + (saved ? '&#9829; Saved' : '&#9825; Save kit') + '</button>' +
-      '<p class="fine">' + (photo ? 'The photo is your uploaded image; the SVG/PNG are generated concept art. ' : 'These are concept mockups, not UV-mapped game textures. ') + 'Use the SVG to build your own texture, and test in-game with your exact game version and patch.</p>';
+      '<p class="fine">' + (file ? 'The download button gives you the uploaded ' + downloadExt(kit) + ' file. ' : '') + (photo ? 'The photo is your uploaded image; the SVG/PNG are generated concept art. ' : '') + 'These are concept mockups, not UV-mapped game textures. Test in-game with your exact game version and patch.</p>';
 
     if (typeof dialog.showModal === 'function') {
       if (!dialog.open) dialog.showModal();

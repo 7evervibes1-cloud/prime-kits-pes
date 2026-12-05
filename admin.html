@@ -306,6 +306,18 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
       </div>
       <p class="hint" id="uploadState" style="margin-top:8px"></p>
 
+      <div id="downloadSection" class="hidden">
+        <div class="section-title">ملف التحميل (.rar / .zip / .7z)</div>
+        <div class="upload">
+          <div class="drop" id="fileDrop">اسحب الملف هنا ولا <b>اختر ملف</b><br><span class="hint">RAR / ZIP / 7Z — حتى 50MB</span></div>
+          <input id="downloadInput" type="file" accept=".rar,.zip,.7z,application/vnd.rar,application/x-rar-compressed,application/zip,application/x-7z-compressed" class="hidden">
+          <button class="btn btn-sm" type="button" id="removeDownload">حذف الملف</button>
+          <a class="btn btn-sm hidden" id="downloadLink" href="#" target="_blank" rel="noopener">فتح الملف ↗</a>
+        </div>
+        <p class="hint" id="downloadState" style="margin-top:8px"></p>
+      </div>
+      <p class="hint hidden" id="downloadWarn" style="margin-top:10px;color:#ffb3c1">باش تفعّل رفع الملفات، شغّل <b>supabase/002-add-download.sql</b> فـ SQL Editor.</p>
+
       <div class="section-title">النشر</div>
       <div class="grid2">
         <label class="check"><input id="f-published" type="checkbox" checked> منشور فـ الموقع</label>
@@ -358,6 +370,9 @@ window.PRIME_CONFIG = (function () {
   var kits = [];
   var editingId = null;
   var pendingImage = '';
+  var pendingDownloadUrl = '';
+  var pendingDownloadName = '';
+  var hasDownloadCols = false;
   var busy = false;
 
   var loginView = $('#loginView');
@@ -536,6 +551,7 @@ window.PRIME_CONFIG = (function () {
           '<div class="row-title"><h3>' + esc(kit.club) + '</h3>' +
             '<span class="tag">' + esc(kit.type) + '</span>' +
             '<span class="tag">' + esc(kit.league) + '</span>' +
+            (kit.download_url ? '<span class="tag green">ملف</span>' : '') +
             (kit.published ? '' : '<span class="tag red">مخفي</span>') +
           '</div>' +
           '<p class="row-sub">' + esc(kit.season || '') + ' · ' + esc(kit.id) + '</p>' +
@@ -567,6 +583,8 @@ window.PRIME_CONFIG = (function () {
   function openEditor(kit) {
     editingId = kit ? kit.id : null;
     pendingImage = kit ? (kit.image_url || '') : '';
+    pendingDownloadUrl = kit ? (kit.download_url || '') : '';
+    pendingDownloadName = kit ? (kit.download_name || '') : '';
 
     $('#editorTitle').textContent = kit ? 'تعديل كيت' : 'كيت جديد';
     $('#f-club').value = kit ? kit.club : '';
@@ -592,6 +610,7 @@ window.PRIME_CONFIG = (function () {
     $('#deleteBtn').classList.toggle('hidden', !kit);
     $('#uploadState').textContent = '';
     updatePreview();
+    updateDownloadUI();
     editor.showModal();
     setTimeout(function () { $('#f-club').focus(); }, 60);
   }
@@ -607,13 +626,45 @@ window.PRIME_CONFIG = (function () {
     }
   }
 
+  function updateDownloadUI() {
+    var state = $('#downloadState');
+    var link = $('#downloadLink');
+    if (!state || !link) return;
+    if (pendingDownloadUrl) {
+      state.textContent = 'الملف: ' + (pendingDownloadName || pendingDownloadUrl.split('/').pop()) + ' — ماتنساش تحفظ.';
+      link.href = pendingDownloadUrl;
+      link.classList.remove('hidden');
+    } else {
+      state.textContent = '';
+      link.classList.add('hidden');
+      link.removeAttribute('href');
+    }
+  }
+
+  async function detectDownloadColumns() {
+    try {
+      var res = await fetch(BASE + '/rest/v1/kits?select=download_url&limit=1', { headers: authHeaders() });
+      hasDownloadCols = res.ok;
+    } catch (err) {
+      hasDownloadCols = false;
+    }
+    var section = $('#downloadSection');
+    if (section) section.classList.toggle('hidden', !hasDownloadCols);
+    var warn = $('#downloadWarn');
+    if (warn) warn.classList.toggle('hidden', hasDownloadCols);
+    if (!hasDownloadCols) {
+      pendingDownloadUrl = '';
+      pendingDownloadName = '';
+    }
+  }
+
   function closeEditor() {
     if (editor.open) editor.close();
   }
 
   function collect() {
     var id = $('#f-id').value.trim() || slugify($('#f-club').value + '-' + $('#f-type').value);
-    return {
+    var row = {
       id: id,
       club: $('#f-club').value.trim(),
       short: ($('#f-short').value.trim() || $('#f-club').value.trim().slice(0, 3).toUpperCase()),
@@ -633,6 +684,11 @@ window.PRIME_CONFIG = (function () {
       published: $('#f-published').checked,
       sort_order: Number($('#f-order').value || 0)
     };
+    if (hasDownloadCols) {
+      row.download_url = pendingDownloadUrl || null;
+      row.download_name = pendingDownloadName || null;
+    }
+    return row;
   }
 
   async function saveKit() {
@@ -735,6 +791,44 @@ window.PRIME_CONFIG = (function () {
     }
   }
 
+  async function uploadDownload(file) {
+    if (!file || !hasDownloadCols) return;
+    var ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (['rar', 'zip', '7z'].indexOf(ext) === -1) { toast('خاصو يكون RAR / ZIP / 7Z', 'err'); return; }
+    if (file.size > 50 * 1024 * 1024) { toast('الملف كبير: الحد 50MB', 'err'); return; }
+    var club = $('#f-club').value || $('#f-id').value || 'kit';
+    var baseName = slugify(club) || 'kit';
+    var name = 'files/' + baseName + '-' + Date.now() + '.' + ext;
+    var mime = file.type || (ext === 'rar' ? 'application/vnd.rar' : (ext === 'zip' ? 'application/zip' : 'application/x-7z-compressed'));
+    var state = $('#downloadState');
+    state.textContent = 'جاري رفع الملف…';
+    try {
+      await ensureToken();
+      var res = await fetch(BASE + '/storage/v1/object/' + BUCKET + '/' + name, {
+        method: 'POST',
+        headers: {
+          apikey: KEY,
+          Authorization: 'Bearer ' + session.access_token,
+          'Content-Type': mime,
+          'x-upsert': 'true'
+        },
+        body: file
+      });
+      if (!res.ok) {
+        var body = null;
+        try { body = await res.json(); } catch (e) { body = null; }
+        throw new Error((body && (body.message || body.error)) || ('HTTP ' + res.status));
+      }
+      pendingDownloadUrl = BASE + '/storage/v1/object/public/' + BUCKET + '/' + name;
+      pendingDownloadName = baseName + '.' + ext;
+      updateDownloadUI();
+      toast('تم رفع الملف. ماتنساش تحفظ.', 'ok');
+    } catch (err) {
+      state.textContent = '';
+      toast('ما قدرناش نرفعو الملف: ' + err.message, 'err');
+    }
+  }
+
   /* ---------- events ---------- */
   $('#loginForm').addEventListener('submit', async function (event) {
     event.preventDefault();
@@ -758,6 +852,7 @@ window.PRIME_CONFIG = (function () {
     showView(appView);
     try {
       await loadKits();
+      await detectDownloadColumns();
       setConn(true);
       toast('مرحبا ' + (session.email || ''), 'ok');
     } catch (err) {
@@ -818,6 +913,25 @@ window.PRIME_CONFIG = (function () {
     $('#uploadState').textContent = 'تحذف الصورة بعد الحفظ.';
   });
 
+  $('#fileDrop').addEventListener('click', function () { $('#downloadInput').click(); });
+  $('#fileDrop').addEventListener('dragover', function (event) { event.preventDefault(); this.classList.add('over'); });
+  $('#fileDrop').addEventListener('dragleave', function () { this.classList.remove('over'); });
+  $('#fileDrop').addEventListener('drop', function (event) {
+    event.preventDefault();
+    this.classList.remove('over');
+    if (event.dataTransfer.files && event.dataTransfer.files[0]) uploadDownload(event.dataTransfer.files[0]);
+  });
+  $('#downloadInput').addEventListener('change', function () {
+    if (this.files[0]) uploadDownload(this.files[0]);
+    this.value = '';
+  });
+  $('#removeDownload').addEventListener('click', function () {
+    pendingDownloadUrl = '';
+    pendingDownloadName = '';
+    updateDownloadUI();
+    toast('غادي يتحذف الملف من الكيت بعد الحفظ');
+  });
+
   editor.addEventListener('click', function (event) { if (event.target === editor) closeEditor(); });
 
   /* ---------- boot ---------- */
@@ -828,11 +942,12 @@ window.PRIME_CONFIG = (function () {
   if (session && session.access_token) {
     showView(appView);
     setConn(true);
-    loadKits().catch(function (err) {
-      toast(err.message, 'err');
-      setConn(false);
-      if (!session) return;
-    });
+    loadKits()
+      .then(function () { return detectDownloadColumns(); })
+      .catch(function (err) {
+        toast(err.message, 'err');
+        setConn(false);
+      });
   } else {
     showView(loginView);
   }

@@ -12,6 +12,10 @@ window.PRIME_CONFIG = {
   supabaseUrl: 'https://gtgxdofambhtacgfuxpj.supabase.co',
   supabaseAnonKey: 'sb_publishable_WoEBiLeDVnmPrctR4jCFqA_8my6rq_f',
 
+  // Ask visitors to subscribe to the YouTube channel before a download unlocks.
+  // Set to false to disable the gate completely.
+  downloadGate: true,
+
   // Optional overrides (leave empty to keep the built-in texts)
   youtubeUrl: 'https://youtube.com/@matchforge-l4o'
 };

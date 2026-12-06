@@ -117,7 +117,7 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);background:#04070d;
     <h2>How buying works</h2>
     <ol>
       <li>Pick the pack you want and press <b>Buy</b>.</li>
-      <li>You will get a message with the price and the payment options (the seller replies on WhatsApp / the linked payment page).</li>
+      <li>You will get a message with the price and the payment options (the seller replies on Telegram / the linked payment page).</li>
       <li>After payment you receive the files (ZIP / RAR) and a short install note.</li>
     </ol>
     <p class="note">Digital products &middot; personal use only &middot; files are delivered manually after payment. Prices are shown per pack.</p>
@@ -127,7 +127,7 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);background:#04070d;
 <footer class="site">
   <div class="wrap foot">
     <span>&copy; 2026 Prime Kits PES &middot; premium packs for the PES community.</span>
-    <span><a href="index.html">Home</a> &middot; <a href="index.html#kits">Free kits</a> &middot; <a href="guides.html">Guide</a> &middot; <a href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">YouTube</a></span>
+    <span><a href="index.html">Home</a> &middot; <a href="index.html#kits">Free kits</a> &middot; <a href="guides.html">Guide</a> &middot; <a href="https://t.me/+212706132194" target="_blank" rel="noopener">Telegram</a></span>
   </div>
 </footer>
 
@@ -138,6 +138,7 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);background:#04070d;
     supabaseUrl: '',
     supabaseAnonKey: '',
     youtubeUrl: 'https://youtube.com/@matchforge-l4o',
+    telegramNumber: '212706132194',
     whatsappNumber: '',
     vipContactUrl: ''
   }, window.PRIME_CONFIG || {});
@@ -159,8 +160,11 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);background:#04070d;
   }
   function orderHref(kit) {
     if (kit.buy_url) return kit.buy_url;
+    var msg = 'Hello! I want to buy: ' + kit.name + ' (' + (Number(kit.price) || 0) + ' ' + (kit.currency || 'MAD') + ')';
+    if (CFG.telegramNumber) {
+      return 'https://t.me/+' + String(CFG.telegramNumber).replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(msg);
+    }
     if (CFG.whatsappNumber) {
-      var msg = 'Hello! I want to buy: ' + kit.name + ' (' + (Number(kit.price) || 0) + ' ' + (kit.currency || 'MAD') + ')';
       return 'https://wa.me/' + String(CFG.whatsappNumber).replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(msg);
     }
     return CFG.vipContactUrl || CFG.youtubeUrl || '';

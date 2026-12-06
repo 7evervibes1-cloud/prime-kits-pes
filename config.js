@@ -20,8 +20,9 @@ window.PRIME_CONFIG = {
   featuredKitId: '',
 
   // VIP kits page: where buyers should reach you.
-  whatsappNumber: '',   // digits only, international, e.g. '212600000000'
-  vipContactUrl: '',    // fallback link when a VIP kit has no buy_url
+  telegramNumber: '212706132194', // digits only, international format
+  whatsappNumber: '',             // optional fallback, digits only
+  vipContactUrl: '',              // fallback link when a VIP kit has no buy_url
 
   // Optional overrides (leave empty to keep the built-in texts)
   youtubeUrl: 'https://youtube.com/@matchforge-l4o'

@@ -93,6 +93,21 @@ section{scroll-margin-top:92px}
 .field::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.04) 39px 40px),linear-gradient(180deg,rgba(255,255,255,.09),transparent 42%)}
 .field::after{content:"";position:absolute;left:50%;bottom:-24%;width:74%;aspect-ratio:1;transform:translateX(-50%);border:2px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.02)}
 .hero-figure{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+.hero-spot{position:absolute;left:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border:1px solid rgba(120,170,255,.3);border-radius:14px;background:rgba(7,14,26,.84);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.5);cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;transition:transform .2s ease,border-color .2s ease}
+.hero-spot:hover{transform:translateY(-2px);border-color:rgba(120,170,255,.55)}
+.hero-spot:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.spot-thumb{width:46px;height:52px;border-radius:9px;overflow:hidden;background:#0a1424;flex:none;display:grid;place-items:center;border:1px solid rgba(40,69,111,.6)}
+.spot-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.spot-copy{display:flex;flex-direction:column;gap:2px}
+.spot-tag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.spot-copy b{font-size:13.5px;font-weight:800;line-height:1.2}
+.spot-link{font-size:11px;color:var(--blue);font-weight:700}
+@media (max-width:760px){
+  .hero-spot{left:8px;bottom:8px;padding:8px 11px 8px 8px;gap:9px}
+  .spot-thumb{width:38px;height:44px}
+  .spot-copy b{font-size:12px}
+}
 .hs{position:absolute;filter:drop-shadow(0 26px 26px rgba(0,0,0,.55));transform-origin:50% 92%}
 .hs svg{display:block;width:100%;height:auto}
 .hs-1{width:208px;transform:translate(-96px,4px) rotate(-9deg);z-index:1}
@@ -369,7 +384,7 @@ body.lock{overflow:hidden}
         <span class="tag">LA LIGA</span><span class="tag">PREMIER LEAGUE</span><span class="tag">SERIE A</span><span class="tag">BUNDESLIGA</span><span class="tag">LIGUE 1</span><span class="tag">NATIONAL TEAMS</span><span class="tag">BOTOLA PRO</span>
       </div>
     </div>
-    <div class="hero-art" id="heroArt" aria-hidden="true">
+    <div class="hero-art" id="heroArt">
       <div class="field"></div>
       <div class="hero-figure">
         <img class="hero-photo" id="heroPhoto" src="https://gtgxdofambhtacgfuxpj.supabase.co/storage/v1/object/public/kits/hero/hero-kits.jpg" alt="" loading="eager" decoding="async">
@@ -379,6 +394,14 @@ body.lock{overflow:hidden}
           <div class="hs hs-3" data-hero-kit="psg-home"></div>
         </div>
       </div>
+      <button class="hero-spot" id="heroSpot" type="button" hidden>
+        <span class="spot-thumb"><img id="spotThumb" alt=""></span>
+        <span class="spot-copy">
+          <span class="spot-tag">&#9733; Kit of the week</span>
+          <b id="spotName">&mdash;</b>
+          <span class="spot-link">View kit &rarr;</span>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -1110,6 +1133,7 @@ window.PRIME_CONFIG = (function () {
     supabaseUrl: 'https://gtgxdofambhtacgfuxpj.supabase.co',
     supabaseAnonKey: 'sb_publishable_WoEBiLeDVnmPrctR4jCFqA_8my6rq_f',
     youtubeUrl: 'https://youtube.com/@matchforge-l4o',
+    featuredKitId: '',
     downloadGate: true
   };
   var cfg = window.PRIME_CONFIG || {};
@@ -1448,6 +1472,7 @@ function zipStore(files) {
   const state = { league: 'all', type: 'all', q: '', favOnly: false };
   let favorites = new Set();
   let currentKit = null;
+  let featuredKit = null;
   const GATE_KEY = 'primekits.gate.v2';
   let gateUnlocked = false;
   try { gateUnlocked = localStorage.getItem(GATE_KEY) === '1'; } catch (err) { gateUnlocked = false; }
@@ -1887,8 +1912,47 @@ function zipStore(files) {
     try { history.replaceState(null, '', location.pathname + location.search + (id ? '#kit-' + id : '')); } catch (err) { /* file protocol edge case */ }
   }
 
-  function openKit(id) {
-    const kit = KITS.filter(function (k) { return k.id === id; })[0];
+  function weekIndex() {
+    const start = Date.UTC(2024, 0, 1);
+    return Math.floor((Date.now() - start) / 604800000);
+  }
+
+  function svgDataUri(svg) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function pickFeaturedKit() {
+    if (!KITS.length) return null;
+    if (CFG.featuredKitId) {
+      const forced = KITS.filter(function (k) { return k.id === CFG.featuredKitId; })[0];
+      if (forced) return forced;
+    }
+    const index = ((weekIndex() % KITS.length) + KITS.length) % KITS.length;
+    return KITS[index];
+  }
+
+  function renderFeatured() {
+    const spot = $('#heroSpot');
+    const thumb = $('#spotThumb');
+    const name = $('#spotName');
+    if (!spot || !thumb || !name) return;
+    const kit = pickFeaturedKit();
+    if (!kit) { spot.hidden = true; return; }
+    featuredKit = kit;
+    name.textContent = kit.club + ' \u2014 ' + kit.type;
+    const photo = imagePath(kit);
+    if (photo) {
+      thumb.onerror = function () { this.onerror = null; this.src = svgDataUri(kitSVG(kit)); };
+      thumb.src = photo;
+    } else {
+      thumb.onerror = null;
+      thumb.src = svgDataUri(kitSVG(kit));
+    }
+    spot.hidden = false;
+    spot.onclick = function () { openKit(kit.id); };
+  }
+
+  function openKit(id) {    const kit = KITS.filter(function (k) { return k.id === id; })[0];
     if (!kit) return;
     currentKit = kit;
 
@@ -2126,6 +2190,7 @@ function zipStore(files) {
     initHeroPhoto();
     mergeKitLeagues();
     paint();
+    renderFeatured();
 
     const remote = await fetchSupabaseKits();
     if (remote) {
@@ -2142,6 +2207,7 @@ function zipStore(files) {
     }
     mergeKitLeagues();
     paint();
+    renderFeatured();
 
     applySite();
 

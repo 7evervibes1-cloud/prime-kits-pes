@@ -16,6 +16,9 @@ window.PRIME_CONFIG = {
   // Set to false to disable the gate completely.
   downloadGate: true,
 
+  // Optional: pin the hero "Kit of the week" to a kit id (empty = automatic weekly rotation).
+  featuredKitId: '',
+
   // Optional overrides (leave empty to keep the built-in texts)
   youtubeUrl: 'https://youtube.com/@matchforge-l4o'
 };

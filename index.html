@@ -1184,7 +1184,8 @@ const TYPES = [
   { key: 'all', name: 'All types' },
   { key: 'Home', name: 'Home' },
   { key: 'Away', name: 'Away' },
-  { key: 'Goalkeeper', name: 'Goalkeeper' }
+  { key: 'Goalkeeper', name: 'Goalkeeper' },
+  { key: 'Full pack', name: 'Full pack' }
 ];
 
 const SEASON = '2026/27';
@@ -2047,7 +2048,7 @@ function zipStore(files) {
         '<span class="pill" id="dlCountPill" title="Downloads">&#8595; ' + formatCount(kit.downloads) + '</span>' +
       '</div>' +
       '<h2 id="dlTitle">' + esc(kit.club) + '</h2>' +
-      '<p class="dialog-sub">' + esc(kit.type) + ' kit concept &middot; ' + esc(kit.season) + '</p>' +
+      '<p class="dialog-sub">' + (kit.type === 'Full pack' ? 'Full kit pack' : esc(kit.type) + ' kit concept') + ' &middot; ' + esc(kit.season) + '</p>' +
       '<p class="dialog-desc">' + esc(kit.desc) + '</p>' +
       '<div class="swatches" aria-hidden="true">' +
         '<span class="sw" style="background:' + kit.colors.base + '" title="Base ' + kit.colors.base + '"></span>' +

@@ -468,8 +468,9 @@ body.lock{overflow:hidden}
       <div style="display:flex;gap:16px;align-items:center">
         <label class="sort-wrap" for="sortSel">Sort
           <select id="sortSel">
-            <option value="newest">Newest</option>
+            <option value="newest">Newest first</option>
             <option value="downloads">Most downloaded</option>
+            <option value="custom">Custom order</option>
           </select>
         </label>
         <button class="link-btn" id="downloadAll" type="button">Download all SVGs</button>
@@ -1510,6 +1511,8 @@ function zipStore(files) {
     kit.download = String(kit.download || '').trim();
     kit.downloadName = String(kit.downloadName || '').trim();
     kit.downloads = Math.max(0, Number(kit.downloads) || 0);
+    kit.createdAt = String(kit.createdAt || kit.created_at || '');
+    kit.sortOrder = Number(kit.sortOrder || kit.sort_order || 0) || 0;
     return kit;
   }
 
@@ -1542,14 +1545,16 @@ function zipStore(files) {
       image: row.image_url || row.image || '',
       download: row.download_url || '',
       downloadName: row.download_name || '',
-      downloads: Number(row.downloads) || 0
+      downloads: Number(row.downloads) || 0,
+      createdAt: row.created_at || '',
+      sortOrder: Number(row.sort_order) || 0
     });
   }
 
   async function fetchSupabaseKits() {
     if (!supabaseReady()) return null;
     try {
-      const url = supabaseBase() + '/rest/v1/kits?select=*&published=eq.true&order=sort_order.asc,created_at.asc';
+      const url = supabaseBase() + '/rest/v1/kits?select=*&published=eq.true&order=created_at.desc,sort_order.desc';
       const res = await fetch(url, { headers: supabaseHeaders(), cache: 'no-store' });
       if (!res.ok) return null;
       const rows = await res.json();
@@ -1922,6 +1927,16 @@ function zipStore(files) {
     if (state.sort === 'downloads') {
       list.sort(function (a, b) {
         return (b.downloads - a.downloads) || String(a.club).localeCompare(String(b.club));
+      });
+    } else if (state.sort === 'custom') {
+      list.sort(function (a, b) {
+        return (a.sortOrder - b.sortOrder) || ((Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0));
+      });
+    } else {
+      list.sort(function (a, b) {
+        const ta = Date.parse(a.createdAt) || 0;
+        const tb = Date.parse(b.createdAt) || 0;
+        return (tb - ta) || (b.sortOrder - a.sortOrder);
       });
     }
     return list;

@@ -560,7 +560,7 @@ window.PRIME_CONFIG = (function () {
 
   /* ---------- data ---------- */
   async function loadKits() {
-    var rows = await api('/rest/v1/kits?select=*&order=sort_order.asc,created_at.asc');
+    var rows = await api('/rest/v1/kits?select=*&order=created_at.desc,sort_order.desc');
     kits = Array.isArray(rows) ? rows : [];
     render();
   }

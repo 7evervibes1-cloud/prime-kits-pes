@@ -696,7 +696,7 @@ window.PRIME_CONFIG = (function () {
             (kit.download_url ? '<span class="tag green">ملف</span>' : '') +
             (kit.published ? '' : '<span class="tag red">مخفي</span>') +
           '</div>' +
-          '<p class="row-sub">' + esc(kit.season || '') + ' · ' + esc(kit.id) + '</p>' +
+          '<p class="row-sub">' + esc(kit.season || '') + ' · ' + esc(kit.id) + ' · &#8595; ' + (Number(kit.downloads) || 0) + '</p>' +
         '</div>' +
         '<div class="row-pub' + (kit.published ? '' : ' off') + '"><i></i>' + (kit.published ? 'منشور' : 'مخفي') + '</div>' +
         '<div class="row-actions">' +

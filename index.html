@@ -196,6 +196,10 @@ section{scroll-margin-top:92px}
 .card-body{padding:12px 14px 14px;border-top:1px solid #142440;display:flex;flex-direction:column;flex:1;gap:3px}
 .card-body h3{font-size:14.5px;margin:0;letter-spacing:-.01em;font-weight:800;line-height:1.3}
 .meta{font-size:11.5px;color:var(--muted-2);margin:0 0 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dlcount{color:#b9c9e1;white-space:nowrap}
+.sort-wrap{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:700}
+.sort-wrap select{background:#0a1424;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.sort-wrap select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .card-actions{margin-top:auto;display:flex;gap:7px}
 .card-actions .btn{flex:1;padding:9px 10px;font-size:12px;border-radius:8px}
 .empty{grid-column:1/-1;border:1px dashed #2c4a76;border-radius:16px;padding:52px 20px;text-align:center;color:var(--muted);font-size:14px}
@@ -462,6 +466,12 @@ body.lock{overflow:hidden}
     <div class="results">
       <span id="resultCount" aria-live="polite">31 kits</span>
       <div style="display:flex;gap:16px;align-items:center">
+        <label class="sort-wrap" for="sortSel">Sort
+          <select id="sortSel">
+            <option value="newest">Newest</option>
+            <option value="downloads">Most downloaded</option>
+          </select>
+        </label>
         <button class="link-btn" id="downloadAll" type="button">Download all SVGs</button>
         <button class="link-btn" id="reset" type="button">Reset filters</button>
       </div>
@@ -1478,7 +1488,7 @@ function zipStore(files) {
   const nav = $('#primary-nav');
 
   const FAV_KEY = 'primekits.favorites.v1';
-  const state = { league: 'all', type: 'all', q: '', favOnly: false };
+  const state = { league: 'all', type: 'all', q: '', favOnly: false, sort: 'newest' };
   let favorites = new Set();
   let currentKit = null;
   let featuredKit = null;
@@ -1498,6 +1508,7 @@ function zipStore(files) {
     kit.image = String(kit.image || '').trim();
     kit.download = String(kit.download || '').trim();
     kit.downloadName = String(kit.downloadName || '').trim();
+    kit.downloads = Math.max(0, Number(kit.downloads) || 0);
     return kit;
   }
 
@@ -1529,7 +1540,8 @@ function zipStore(files) {
       desc: row.description || row.desc || '',
       image: row.image_url || row.image || '',
       download: row.download_url || '',
-      downloadName: row.download_name || ''
+      downloadName: row.download_name || '',
+      downloads: Number(row.downloads) || 0
     });
   }
 
@@ -1745,6 +1757,7 @@ function zipStore(files) {
   async function downloadKit(kit, format) {
     if (!kit) return;
     if (gateNeeded()) { openGate({ kit: kit, format: format }); return; }
+    trackDownload(kit);
     const base = kitBase(kit);
     if (kit.download && (format === 'zip' || format === 'file')) {
       await downloadStoredFile(kit);
@@ -1839,6 +1852,40 @@ function zipStore(files) {
     });
   }
 
+  function formatCount(value) {
+    const n = Number(value) || 0;
+    if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+
+  function trackDownload(kit) {
+    if (!kit || !supabaseReady()) return;
+    try {
+      fetch(supabaseBase() + '/rest/v1/rpc/increment_download', {
+        method: 'POST',
+        headers: supabaseHeaders(),
+        body: JSON.stringify({ kit_id: kit.id }),
+        keepalive: true
+      }).then(function (res) {
+        if (!res.ok) return;
+        const current = KITS.filter(function (k) { return k.id === kit.id; })[0] || kit;
+        current.downloads = (Number(current.downloads) || 0) + 1;
+        updateDownloadUI(current);
+      }).catch(function () { /* offline: keep the UI as-is */ });
+    } catch (err) { /* ignore */ }
+  }
+
+  function updateDownloadUI(kit) {
+    $$('[data-dlcount="' + kit.id + '"]').forEach(function (el) {
+      el.innerHTML = '&#8595; ' + formatCount(kit.downloads);
+    });
+    if (currentKit && currentKit.id === kit.id) {
+      const pill = $('#dlCountPill');
+      if (pill) pill.innerHTML = '&#8595; ' + formatCount(kit.downloads);
+    }
+  }
+
   function cardHTML(kit, index) {
     const saved = favorites.has(kit.id);
     return '<article class="card">' +
@@ -1852,7 +1899,7 @@ function zipStore(files) {
       '</div>' +
       '<div class="card-body">' +
         '<h3>' + esc(kit.club) + '</h3>' +
-        '<p class="meta">' + esc(leagueName(kit.league)) + ' &middot; ' + esc(kit.season) + '</p>' +
+        '<p class="meta">' + esc(leagueName(kit.league)) + ' &middot; ' + esc(kit.season) + ' &middot; <span class="dlcount" data-dlcount="' + kit.id + '" title="Downloads">&#8595; ' + formatCount(kit.downloads) + '</span></p>' +
         '<div class="card-actions">' +
           '<button class="btn btn-ghost btn-sm" type="button" data-open="' + kit.id + '">View kit</button>' +
           '<button class="btn btn-ghost btn-sm" type="button" data-quick="' + kit.id + '" aria-label="Download ' + esc(kit.club) + ' ' + (kit.download ? esc(downloadExt(kit)) + ' file' : 'ZIP') + '">&#8595; ' + (kit.download ? esc(downloadExt(kit)) : 'ZIP') + '</button>' +
@@ -1863,7 +1910,7 @@ function zipStore(files) {
 
   function filteredKits() {
     const needle = normText(state.q.trim());
-    return KITS.filter(function (kit) {
+    const list = KITS.filter(function (kit) {
       if (state.league !== 'all' && kit.league !== state.league) return false;
       if (state.type !== 'all' && kit.type !== state.type) return false;
       if (state.favOnly && !favorites.has(kit.id)) return false;
@@ -1871,6 +1918,12 @@ function zipStore(files) {
       const haystack = normText([kit.club, kit.short, kit.type, kit.season, leagueName(kit.league), kit.desc].join(' '));
       return haystack.indexOf(needle) !== -1;
     });
+    if (state.sort === 'downloads') {
+      list.sort(function (a, b) {
+        return (b.downloads - a.downloads) || String(a.club).localeCompare(String(b.club));
+      });
+    }
+    return list;
   }
 
   function updateFavUI() {
@@ -1897,6 +1950,9 @@ function zipStore(files) {
     state.type = 'all';
     state.q = '';
     state.favOnly = false;
+    state.sort = 'newest';
+    const sortSelEl = $('#sortSel');
+    if (sortSelEl) sortSelEl.value = 'newest';
     qInput.value = '';
     $$('.chip[data-league]', leagueChips).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.league === 'all')); });
     $$('.chip[data-type]', typeChips).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === 'all')); });
@@ -1988,6 +2044,7 @@ function zipStore(files) {
         '<span class="pill">' + esc(leagueName(kit.league)) + '</span>' +
         '<span class="pill red">' + esc(kit.type) + '</span>' +
         '<span class="pill">' + esc(kit.season) + '</span>' +
+        '<span class="pill" id="dlCountPill" title="Downloads">&#8595; ' + formatCount(kit.downloads) + '</span>' +
       '</div>' +
       '<h2 id="dlTitle">' + esc(kit.club) + '</h2>' +
       '<p class="dialog-sub">' + esc(kit.type) + ' kit concept &middot; ' + esc(kit.season) + '</p>' +
@@ -2130,6 +2187,8 @@ function zipStore(files) {
     render();
   });
   resetBtn.addEventListener('click', resetFilters);
+  const sortSel = $('#sortSel');
+  if (sortSel) sortSel.addEventListener('change', function () { state.sort = sortSel.value; render(); });
   $$('[data-league-link]').forEach(function (link) {
     link.addEventListener('click', function () { setLeague(link.dataset.leagueLink); });
   });

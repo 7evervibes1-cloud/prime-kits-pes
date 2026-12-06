@@ -97,6 +97,8 @@ button{font:inherit;cursor:pointer}
 .lg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0a1424;border:1px solid var(--line);border-radius:10px;padding:10px 13px}
 .lg-row b{font-size:14px}
 .lg-row small{display:block;color:var(--muted2);font-size:11.5px;margin-top:2px}
+.vip-preview{width:100%;max-width:220px;border-radius:10px;margin-top:8px;border:1px solid var(--line);display:block}
+.vip-thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none}
 
 /* editor */
 dialog.editor{border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#0e1a2d,#070d18);color:var(--ink);width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 28px);box-shadow:0 40px 120px rgba(0,0,0,.8);border:1px solid #274366;overflow:hidden}
@@ -204,6 +206,7 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
         <p>أي تعديل كيتكتب دغيا فـ Supabase و كيبان فـ الموقع.</p>
       </div>
       <div class="headline-actions">
+        <button class="btn" id="vipBtn" type="button">كيتات VIP</button>
         <button class="btn" id="leaguesBtn" type="button">الدوريات</button>
         <button class="btn btn-primary" id="newBtn" type="button">＋ كيت جديد</button>
       </div>
@@ -348,6 +351,66 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
 
 <div class="toasts" id="toasts"></div>
 
+<dialog class="editor" id="vipDialog" aria-labelledby="vipTitle">
+  <div class="editor-head">
+    <h2 id="vipTitle">كيتات VIP (للبيع)</h2>
+    <button class="btn btn-sm" type="button" id="closeVip" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="editor-body">
+    <div id="vipList" class="list"></div>
+    <div class="section-title" id="vipFormTitle">زيد كيت VIP</div>
+    <div class="grid2">
+      <div class="field">
+        <label for="v-name">الاسم *</label>
+        <input id="v-name" placeholder="Raja CA — Full pack 2027">
+      </div>
+      <div class="field">
+        <label for="v-club">الفريق</label>
+        <input id="v-club" placeholder="Raja CA">
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="v-price">الثمن</label>
+        <input id="v-price" type="number" min="0" step="1" placeholder="150">
+      </div>
+      <div class="field">
+        <label for="v-currency">العملة</label>
+        <select id="v-currency">
+          <option value="MAD">MAD</option>
+          <option value="EUR">EUR</option>
+          <option value="USD">USD</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="v-desc">الوصف</label>
+      <textarea id="v-desc" rows="2" placeholder="طقم كامل: Home + Away + GK…"></textarea>
+    </div>
+    <div class="field">
+      <label for="v-buy">رابط الشراء (WhatsApp / PayPal / …)</label>
+      <input id="v-buy" placeholder="https://wa.me/212600000000">
+    </div>
+    <div class="field">
+      <label>الصورة</label>
+      <div class="row-actions">
+        <input id="v-image" type="file" accept="image/*" hidden>
+        <button class="btn btn-sm" type="button" id="v-pick">اختيار صورة</button>
+        <button class="btn btn-sm" type="button" id="v-clear">حذف الصورة</button>
+      </div>
+      <img id="v-preview" class="vip-preview" alt="" hidden>
+      <p class="hint" id="v-image-state"></p>
+    </div>
+    <label class="switch-row"><input id="v-published" type="checkbox" checked> منشور</label>
+    <div class="row-actions" style="margin-top:8px">
+      <button class="btn btn-primary" id="v-save" type="button">حفظ</button>
+      <button class="btn btn-danger" id="v-delete" type="button" hidden>حذف</button>
+      <button class="btn" id="v-new" type="button">＋ جديد</button>
+    </div>
+    <p class="hint" id="vipWarn" hidden>باش تفعّل كيتات VIP، شغّل <b>supabase/005-vip.sql</b> فـ SQL Editor.</p>
+  </div>
+</dialog>
+
 <dialog class="editor" id="leaguesDialog" aria-labelledby="leaguesTitle">
   <div class="editor-head">
     <h2 id="leaguesTitle">الدوريات</h2>
@@ -403,6 +466,10 @@ window.PRIME_CONFIG = (function () {
   try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { session = null; }
   var kits = [];
   var leagues = [];
+  var vipKits = [];
+  var vipEditingId = null;
+  var vipImage = '';
+  var hasVipTable = true;
   var hasLeaguesTable = true;
   var DEFAULT_LEAGUES = [
     { id: 'laliga', name: 'La Liga' },
@@ -663,6 +730,166 @@ window.PRIME_CONFIG = (function () {
       await api('/rest/v1/leagues?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
       await loadLeagues();
       toast('تم حذف الدوري', 'ok');
+    } catch (err) {
+      toast('ما قدرناش نحذفو: ' + err.message, 'err');
+    }
+  }
+
+  /* ---------- vip kits ---------- */
+  async function loadVipKits() {
+    hasVipTable = true;
+    try {
+      var rows = await api('/rest/v1/vip_kits?select=*&order=sort_order.asc,created_at.desc');
+      vipKits = Array.isArray(rows) ? rows : [];
+    } catch (err) {
+      vipKits = [];
+      hasVipTable = false;
+    }
+    renderVipList();
+    var warn = $('#vipWarn');
+    if (warn) warn.hidden = hasVipTable;
+    var saveBtn = $('#v-save');
+    if (saveBtn) saveBtn.disabled = !hasVipTable;
+  }
+
+  function renderVipList() {
+    var list = $('#vipList');
+    if (!list) return;
+    if (!vipKits.length) {
+      list.innerHTML = '<p class="hint">ما كاين حتى كيت VIP دابا — زيد واحد من الفورم لتحت.</p>';
+      return;
+    }
+    list.innerHTML = vipKits.map(function (kit) {
+      return '<div class="lg-row">' +
+        (kit.image_url ? '<img class="vip-thumb" src="' + esc(kit.image_url) + '" alt="">' : '') +
+        '<div style="flex:1;min-width:0"><b>' + esc(kit.name) + '</b><small>' + esc((Number(kit.price) || 0) + ' ' + (kit.currency || 'MAD')) + (kit.published ? '' : ' · مخفي') + '</small></div>' +
+        '<button class="btn btn-sm" type="button" data-vipedit="' + esc(kit.id) + '">تعديل</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function showVipPreview(url) {
+    var img = $('#v-preview');
+    if (!img) return;
+    if (!url) { img.hidden = true; img.removeAttribute('src'); return; }
+    img.src = url;
+    img.hidden = false;
+  }
+
+  function vipReset() {
+    vipEditingId = null;
+    vipImage = '';
+    $('#v-name').value = '';
+    $('#v-club').value = '';
+    $('#v-price').value = '';
+    $('#v-currency').value = 'MAD';
+    $('#v-desc').value = '';
+    $('#v-buy').value = '';
+    $('#v-published').checked = true;
+    $('#v-image-state').textContent = '';
+    $('#v-delete').hidden = true;
+    $('#vipFormTitle').textContent = 'زيد كيت VIP';
+    showVipPreview('');
+  }
+
+  function vipFill(id) {
+    var kit = vipKits.filter(function (row) { return row.id === id; })[0];
+    if (!kit) return;
+    vipEditingId = kit.id;
+    vipImage = kit.image_url || '';
+    $('#v-name').value = kit.name || '';
+    $('#v-club').value = kit.club || '';
+    $('#v-price').value = Number(kit.price) || 0;
+    $('#v-currency').value = kit.currency || 'MAD';
+    $('#v-desc').value = kit.description || '';
+    $('#v-buy').value = kit.buy_url || '';
+    $('#v-published').checked = kit.published !== false;
+    $('#v-image-state').textContent = '';
+    $('#v-delete').hidden = false;
+    $('#vipFormTitle').textContent = 'تعديل: ' + kit.name;
+    showVipPreview(vipImage);
+  }
+
+  function uniqueVipId(baseId) {
+    var id = baseId;
+    var n = 2;
+    while (vipKits.some(function (row) { return row.id === id; }) && id !== vipEditingId) {
+      id = baseId + '-' + n;
+      n += 1;
+    }
+    return id;
+  }
+
+  async function uploadVipImage(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('خاصها تكون صورة JPG / PNG / WebP', 'err'); return; }
+    if (file.size > 5 * 1024 * 1024) { toast('الصورة كبيرة: الحد 5MB', 'err'); return; }
+    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    var name = 'vip-' + slugify($('#v-name').value || 'pack') + '-' + Date.now() + '.' + ext;
+    $('#v-image-state').textContent = 'جاري رفع الصورة…';
+    try {
+      await ensureToken();
+      var res = await fetch(BASE + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(name), {
+        method: 'POST',
+        headers: {
+          apikey: KEY,
+          Authorization: 'Bearer ' + session.access_token,
+          'Content-Type': file.type,
+          'x-upsert': 'true'
+        },
+        body: file
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      vipImage = BASE + '/storage/v1/object/public/' + BUCKET + '/' + encodeURIComponent(name);
+      $('#v-image-state').textContent = 'تم رفع الصورة';
+      showVipPreview(vipImage);
+    } catch (err) {
+      $('#v-image-state').textContent = 'فشل الرفع: ' + err.message;
+      toast('ما قدرناش نرفعو الصورة', 'err');
+    }
+  }
+
+  async function saveVipKit() {
+    if (!hasVipTable) { toast('شغّل 005-vip.sql الأول', 'err'); return; }
+    var name = $('#v-name').value.trim();
+    if (!name) { toast('دخل سميّة الكيت', 'err'); $('#v-name').focus(); return; }
+    var existing = vipEditingId ? vipKits.filter(function (row) { return row.id === vipEditingId; })[0] : null;
+    var id = vipEditingId || uniqueVipId(slugify(name));
+    var row = {
+      id: id,
+      name: name,
+      club: $('#v-club').value.trim() || null,
+      price: Number($('#v-price').value || 0),
+      currency: $('#v-currency').value || 'MAD',
+      description: $('#v-desc').value.trim() || null,
+      image_url: vipImage || null,
+      buy_url: $('#v-buy').value.trim() || null,
+      published: $('#v-published').checked,
+      sort_order: existing ? (Number(existing.sort_order) || 0) : 0
+    };
+    try {
+      await api('/rest/v1/vip_kits?on_conflict=id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify(row)
+      });
+      await loadVipKits();
+      vipEditingId = id;
+      vipFill(id);
+      toast('تم الحفظ', 'ok');
+    } catch (err) {
+      toast('ما قدرناش نحفظو: ' + err.message, 'err');
+    }
+  }
+
+  async function deleteVipKit() {
+    if (!vipEditingId) return;
+    if (!window.confirm('حذف "' + vipEditingId + '"؟')) return;
+    try {
+      await api('/rest/v1/vip_kits?id=eq.' + encodeURIComponent(vipEditingId), { method: 'DELETE' });
+      vipReset();
+      await loadVipKits();
+      toast('تم الحذف', 'ok');
     } catch (err) {
       toast('ما قدرناش نحذفو: ' + err.message, 'err');
     }
@@ -997,6 +1224,7 @@ window.PRIME_CONFIG = (function () {
       await loadKits();
       await detectDownloadColumns();
       await loadLeagues();
+      await loadVipKits();
       setConn(true);
       toast('مرحبا ' + (session.email || ''), 'ok');
     } catch (err) {
@@ -1007,6 +1235,28 @@ window.PRIME_CONFIG = (function () {
 
   $('#logoutBtn').addEventListener('click', function () { logout(false); });
   $('#newBtn').addEventListener('click', function () { openEditor(null); });
+  $('#vipBtn').addEventListener('click', async function () {
+    await loadVipKits();
+    vipReset();
+    var dialogEl = $('#vipDialog');
+    if (dialogEl && typeof dialogEl.showModal === 'function') dialogEl.showModal();
+  });
+  $('#closeVip').addEventListener('click', function () {
+    var dialogEl = $('#vipDialog');
+    if (dialogEl && dialogEl.open) dialogEl.close();
+  });
+  $('#v-pick').addEventListener('click', function () { $('#v-image').click(); });
+  $('#v-image').addEventListener('change', function () {
+    if (this.files && this.files[0]) uploadVipImage(this.files[0]);
+  });
+  $('#v-clear').addEventListener('click', function () { vipImage = ''; showVipPreview(''); });
+  $('#v-save').addEventListener('click', saveVipKit);
+  $('#v-delete').addEventListener('click', deleteVipKit);
+  $('#v-new').addEventListener('click', vipReset);
+  $('#vipList').addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-vipedit]');
+    if (btn) vipFill(btn.getAttribute('data-vipedit'));
+  });
   $('#leaguesBtn').addEventListener('click', async function () {
     try { await loadLeagues(); } catch (err) { /* handled inside */ }
     var dialogEl = $('#leaguesDialog');
@@ -1107,6 +1357,7 @@ window.PRIME_CONFIG = (function () {
     loadKits()
       .then(function () { return detectDownloadColumns(); })
       .then(function () { return loadLeagues(); })
+      .then(function () { return loadVipKits(); })
       .catch(function (err) {
         toast(err.message, 'err');
         setConn(false);

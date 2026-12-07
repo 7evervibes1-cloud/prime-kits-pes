@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://7evervibes1-cloud.github.io/prime-kits-pes/sitemap.xml
+Sitemap: https://www.primekitspes.com/sitemap.xml

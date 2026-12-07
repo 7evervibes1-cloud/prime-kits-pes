@@ -130,6 +130,24 @@ section{scroll-margin-top:92px}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px auto 0}
 
+.vip-home{margin-top:38px}
+.vip-home .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.vip-pill{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;background:rgba(245,201,106,.14);border:1px solid rgba(245,201,106,.4);color:#f5d78f;font-size:9.5px;font-weight:900;letter-spacing:.1em;vertical-align:middle}
+.vip-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.vip-row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.vip-row{grid-template-columns:1fr}}
+.vip-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(13,26,47,.9),rgba(8,15,28,.9));transition:transform .15s ease,border-color .15s ease}
+.vip-card:hover{transform:translateY(-2px);border-color:rgba(245,201,106,.45)}
+.vip-art{position:relative;aspect-ratio:16/10;background:#0a1424;display:grid;place-items:center;overflow:hidden}
+.vip-art img{width:100%;height:100%;object-fit:cover;display:block}
+.vip-art .ph{font-size:30px;font-weight:900;color:rgba(255,255,255,.18)}
+.vip-badge{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:999px;background:linear-gradient(180deg,#f7d98a,#e0b354);color:#1a1204;font-size:10px;font-weight:900;letter-spacing:.12em}
+.vip-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.vip-body b{font-size:15px;letter-spacing:-.01em}
+.vip-body span{font-size:11.5px;color:var(--muted-2);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.vip-price{margin-top:6px;font-size:17px;font-weight:900;color:var(--gold)}
+.vip-price small{font-size:10px;color:var(--muted-2)}
+
 .league-band{position:relative;margin:30px 0 2px;padding:20px 0;border-top:1px solid rgba(40,69,111,.55);border-bottom:1px solid rgba(40,69,111,.55);background:linear-gradient(90deg,rgba(6,11,20,.9),rgba(12,24,44,.9),rgba(6,11,20,.9));overflow:hidden}
 .league-band::before,.league-band::after{content:"";position:absolute;top:0;bottom:0;width:110px;z-index:2;pointer-events:none}
 .league-band::before{left:0;background:linear-gradient(90deg,var(--bg) 8%,transparent)}
@@ -439,6 +457,17 @@ body.lock{overflow:hidden}
     <div class="stat"><b id="statLeagues">7</b><span>Leagues &amp; collections</span></div>
     <div class="stat"><b>SVG + PNG</b><span>Editable files</span></div>
     <div class="stat"><b>Free</b><span>No sign-in required</span></div>
+  </section>
+
+  <section class="wrap vip-home" id="vipHome" hidden aria-labelledby="vipHomeTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="vipHomeTitle">VIP kits <span class="vip-pill">PAID</span></h2>
+        <p class="section-sub">Premium packs &mdash; home, away and goalkeeper in one file.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="vip.html">All VIP kits &rarr;</a>
+    </div>
+    <div class="vip-row" id="vipRow"></div>
   </section>
 
   <section class="wrap" id="kits" aria-labelledby="kitsTitle">
@@ -1582,6 +1611,51 @@ function zipStore(files) {
     }
   }
 
+  async function fetchSupabaseVip() {
+    if (!supabaseReady()) return null;
+    try {
+      const url = supabaseBase() + '/rest/v1/vip_kits?select=*&published=eq.true&order=sort_order.asc,created_at.desc';
+      const res = await fetch(url, { headers: supabaseHeaders(), cache: 'no-store' });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function vipPrice(row) {
+    const n = Number(row.price) || 0;
+    const txt = n % 1 === 0 ? String(n) : n.toFixed(2);
+    return txt + ' <small>' + esc(row.currency || 'MAD') + '</small>';
+  }
+
+  function renderHomeVip(rows) {
+    const section = $('#vipHome');
+    const holder = $('#vipRow');
+    if (!section || !holder) return;
+    const list = (rows || []).filter(function (row) {
+      return row && row.published !== false;
+    }).slice(0, 3);
+    if (!list.length) { section.hidden = true; return; }
+    holder.innerHTML = list.map(function (row) {
+      return '<a class="vip-card" href="vip.html#vip-' + esc(row.id) + '">' +
+        '<div class="vip-art">' +
+          (row.image_url
+            ? '<img src="' + esc(row.image_url) + '" alt="' + esc(row.name) + '" loading="lazy" onerror="this.remove()">'
+            : '<span class="ph">VIP</span>') +
+          '<span class="vip-badge">VIP</span>' +
+        '</div>' +
+        '<div class="vip-body">' +
+          '<b>' + esc(row.name) + '</b>' +
+          (row.club ? '<span>' + esc(row.club) + '</span>' : '') +
+          '<div class="vip-price">' + vipPrice(row) + '</div>' +
+        '</div>' +
+      '</a>';
+    }).join('');
+    section.hidden = false;
+  }
+
   function mergeKitLeagues() {
     KITS.forEach(function (kit) {
       if (!LEAGUES.some(function (league) { return league.key === kit.league; })) {
@@ -2295,6 +2369,9 @@ function zipStore(files) {
     mergeKitLeagues();
     paint();
     renderFeatured();
+
+    const vipRows = await fetchSupabaseVip();
+    renderHomeVip(vipRows);
 
     applySite();
 

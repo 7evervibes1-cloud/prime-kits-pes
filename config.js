@@ -19,6 +19,9 @@ window.PRIME_CONFIG = {
   // Optional: pin the hero "Kit of the week" to a kit id (empty = automatic weekly rotation).
   featuredKitId: '',
 
+  // Google Analytics 4 measurement ID (leave empty to disable analytics).
+  gaMeasurementId: 'G-KD7QPJX7LL',
+
   // VIP kits page: where buyers should reach you.
   telegramNumber: '212706132194', // digits only, international format
   whatsappNumber: '',             // optional fallback, digits only

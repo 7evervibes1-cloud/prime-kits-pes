@@ -1947,7 +1947,7 @@ function zipStore(files) {
     try {
       fetch(supabaseBase() + '/rest/v1/rpc/increment_download', {
         method: 'POST',
-        headers: supabaseHeaders(),
+        headers: Object.assign({ 'Content-Type': 'application/json' }, supabaseHeaders()),
         body: JSON.stringify({ kit_id: kit.id }),
         keepalive: true
       }).then(function (res) {

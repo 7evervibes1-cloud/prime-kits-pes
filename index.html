@@ -2139,6 +2139,7 @@ function zipStore(files) {
       : kits.length + ' of ' + total + ' kits';
     searchWrap.classList.toggle('has-value', state.q.length > 0);
     updateFavUI();
+    if (window.PRIME_I18N) window.PRIME_I18N.apply();
   }
 
   function resetFilters() {
@@ -2489,5 +2490,6 @@ function zipStore(files) {
 })();
 </script>
 <script src="analytics.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>

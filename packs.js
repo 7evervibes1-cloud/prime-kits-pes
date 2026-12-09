@@ -425,15 +425,19 @@ function leagueName(key) { return LEAGUE_NAMES[key] || key; }
   }
 
   function manualCard(p) {
-    var cover = p.image_url ? '<img class="pack-cover" src="' + esc(p.image_url) + '" alt="" loading="lazy">' : '';
+    var href = 'pack.html?id=' + encodeURIComponent(p.id);
+    var cover = p.image_url
+      ? '<a class="pack-link" href="' + href + '"><img class="pack-cover" src="' + esc(p.image_url) + '" alt="" loading="lazy"></a>'
+      : '';
     var button = p.file_url
       ? '<button class="btn primary" type="button" data-file="' + esc(p.file_url) + '">Download pack</button>'
       : '<button class="btn" type="button" disabled>No file yet</button>';
     return '<article class="pack">' + cover +
-      '<div class="pack-top"><div><h2>' + esc(p.name) + '</h2><p>' + esc(p.season || '') + '</p></div>' +
+      '<div class="pack-top"><div><h2><a href="' + href + '">' + esc(p.name) + '</a></h2><p>' + esc(p.season || '') + '</p></div>' +
       '<span class="tag">FULL PACK</span></div>' +
       (p.description ? '<p class="pack-desc">' + esc(p.description) + '</p>' : '') +
       button +
+      '<a class="pack-open" href="' + href + '">Open pack page &rarr;</a>' +
     '</article>';
   }
 

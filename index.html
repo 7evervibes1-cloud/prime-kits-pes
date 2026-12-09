@@ -389,6 +389,7 @@ body.lock{overflow:hidden}
       <a href="#top">Home</a>
       <a href="#kits">Kits</a>
       <a href="vip.html">VIP</a>
+      <a href="packs.html">Packs</a>
       <a href="#support">Support</a>
       <a href="guides.html">Guide</a>
       <a href="#faq">FAQ</a>
@@ -503,7 +504,6 @@ body.lock{overflow:hidden}
             <option value="custom">Custom order</option>
           </select>
         </label>
-        <button class="link-btn" id="downloadLeague" type="button" hidden>Download league ZIP</button>
         <button class="link-btn" id="downloadAll" type="button">Download all SVGs</button>
         <button class="link-btn" id="reset" type="button">Reset filters</button>
       </div>
@@ -582,6 +582,7 @@ body.lock{overflow:hidden}
       <div>
         <h4>Community</h4>
         <a href="vip.html">VIP kits</a>
+        <a href="packs.html">Full packs</a>
         <a href="https://t.me/+212706132194" target="_blank" rel="noopener">Telegram</a>
         <a data-youtube href="https://youtube.com/@matchforge-l4o" target="_blank" rel="noopener">YouTube &middot; MATCH FORGE</a>
         <a href="#faq">FAQ</a>
@@ -1787,8 +1788,7 @@ function zipStore(files) {
     if (!dialog.open) document.body.classList.remove('lock');
     toast(message, 'ok');
     if (!action) return;
-    if (action.leagueZip) downloadLeagueZip(action);
-    else if (action.all) downloadAllSVGs();
+    if (action.all) downloadAllSVGs();
     else downloadKit(action.kit, action.format);
   }
 
@@ -2039,7 +2039,6 @@ function zipStore(files) {
       : kits.length + ' of ' + total + ' kits';
     searchWrap.classList.toggle('has-value', state.q.length > 0);
     updateFavUI();
-    updateLeagueZipLabel();
   }
 
   function resetFilters() {
@@ -2206,64 +2205,6 @@ function zipStore(files) {
     toast('Collection ZIP downloaded (' + KITS.length + ' SVGs)', 'ok');
   }
 
-  function updateLeagueZipLabel() {
-    const btn = $('#downloadLeague');
-    if (!btn) return;
-    if (state.league === 'all') {
-      btn.hidden = true;
-      return;
-    }
-    const count = countForLeague(state.league);
-    if (!count) {
-      btn.hidden = true;
-      return;
-    }
-    btn.hidden = false;
-    btn.textContent = 'Download ' + leagueName(state.league) + ' ZIP (' + count + ')';
-  }
-
-  async function downloadLeagueZip(action) {
-    const league = (action && action.league) || state.league;
-    if (!league || league === 'all') {
-      toast('Pick a league first', 'err');
-      return;
-    }
-    const kits = KITS.filter(function (kit) { return kit.league === league; });
-    if (!kits.length) {
-      toast('No kits in this league yet', 'err');
-      return;
-    }
-    if (gateNeeded()) { openGate({ leagueZip: true, league: league }); return; }
-    const label = leagueName(league);
-    try {
-      const files = [];
-      for (let i = 0; i < kits.length; i += 1) {
-        const kit = kits[i];
-        toast('Packing ' + (i + 1) + '/' + kits.length + ' kits\u2026');
-        files.push({ name: kit.id + '.svg', data: encoder.encode(kitSVG(kit)) });
-        const png = await renderPNG(kit);
-        files.push({ name: kit.id + '.png', data: new Uint8Array(await png.arrayBuffer()) });
-        files.push({ name: kit.id + '-README.txt', data: encoder.encode(makeReadme(kit, '')) });
-      }
-      files.push({
-        name: 'README.txt',
-        data: encoder.encode(
-          'PRIME KITS PES - ' + label + ' pack (' + kits.length + ' kits)\r\n' +
-          'Season ' + SEASON + '\r\n\r\n' +
-          'Each folder entry: SVG (editable), PNG (1200x1320 transparent) and a short README.\r\n' +
-          'These are concept mockups, not UV-mapped game textures.\r\n' +
-          'Personal use only. Club marks belong to their owners.\r\n' +
-          'https://www.primekitspes.com\r\n'
-        )
-      });
-      downloadBlob(zipStore(files), 'prime-kits-' + league + '-pack.zip');
-      toast(label + ' pack downloaded (' + kits.length + ' kits)', 'ok');
-    } catch (err) {
-      console.error(err);
-      toast('Could not build the league pack. Try again.', 'err');
-    }
-  }
-
   function copyShareLink() {
     if (!currentKit) return;
     const url = location.href.split('#')[0] + '#kit-' + currentKit.id;
@@ -2348,10 +2289,6 @@ function zipStore(files) {
     link.addEventListener('click', function () { setLeague(link.dataset.leagueLink); });
   });
   downloadAllBtn.addEventListener('click', downloadAllSVGs);
-  const downloadLeagueBtn = $('#downloadLeague');
-  if (downloadLeagueBtn) {
-    downloadLeagueBtn.addEventListener('click', function () { downloadLeagueZip({ league: state.league }); });
-  }
 
   menuBtn.addEventListener('click', function () {
     const open = nav.classList.toggle('open');

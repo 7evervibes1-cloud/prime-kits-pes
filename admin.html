@@ -387,10 +387,11 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
     <div class="field">
       <label>ملف التحميل (.zip / .rar / .7z)</label>
       <div class="row-actions">
-        <input id="pk-file" type="file" accept=".zip,.rar,.7z,application/zip,application/x-rar-compressed,application/x-7z-compressed" hidden>
+        <input id="pk-file" type="file" accept=".zip,.rar,.7z,.ZIP,.RAR,.7Z,application/zip,application/x-rar-compressed,application/x-7z-compressed" hidden>
         <button class="btn btn-sm" type="button" id="pk-file-pick">اختيار ملف</button>
         <button class="btn btn-sm" type="button" id="pk-file-clear">حذف الملف</button>
       </div>
+      <input id="pk-file-url" placeholder="أو الصق رابط مباشر للملف (https://...)" style="margin-top:8px">
       <p class="hint" id="pk-file-state">ما كاين حتى ملف</p>
     </div>
     <label class="switch-row"><input id="pk-published" type="checkbox" checked> منشور</label>
@@ -1005,6 +1006,7 @@ window.PRIME_CONFIG = (function () {
     $('#pk-published').checked = true;
     $('#pk-image-state').textContent = '';
     $('#pk-file-state').textContent = 'ما كاين حتى ملف';
+    $('#pk-file-url').value = '';
     $('#pk-delete').hidden = true;
     $('#packFormTitle').textContent = 'زيد باك جديد';
     showPackPreview('');
@@ -1023,6 +1025,7 @@ window.PRIME_CONFIG = (function () {
     $('#pk-published').checked = pack.published !== false;
     $('#pk-image-state').textContent = '';
     $('#pk-file-state').textContent = packFileName || (pack.file_url ? 'ملف موجود' : 'ما كاين حتى ملف');
+    $('#pk-file-url').value = pack.file_url || '';
     $('#pk-delete').hidden = false;
     $('#packFormTitle').textContent = 'تعديل: ' + pack.name;
     showPackPreview(packImage);
@@ -1040,11 +1043,20 @@ window.PRIME_CONFIG = (function () {
 
   async function uploadPackImage(file) {
     if (!file) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('خاصها تكون صورة JPG / PNG / WebP', 'err'); return; }
-    if (file.size > 5 * 1024 * 1024) { toast('الصورة كبيرة: الحد 5MB', 'err'); return; }
+    var state = $('#pk-image-state');
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      state.textContent = '⚠ خاصها تكون صورة JPG / PNG / WebP';
+      toast('خاصها تكون صورة JPG / PNG / WebP', 'err');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      state.textContent = '⚠ الصورة كبيرة (الحد 5MB)';
+      toast('الصورة كبيرة: الحد 5MB', 'err');
+      return;
+    }
     var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
     var name = 'pack-img-' + slugify($('#pk-name').value || 'pack') + '-' + Date.now() + '.' + ext;
-    $('#pk-image-state').textContent = 'جاري رفع الصورة…';
+    state.textContent = 'جاري رفع الصورة…';
     try {
       await ensureToken();
       var res = await fetch(BASE + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(name), {
@@ -1064,11 +1076,21 @@ window.PRIME_CONFIG = (function () {
 
   async function uploadPackFile(file) {
     if (!file) return;
+    var state = $('#pk-file-state');
+    var mb = (file.size / (1024 * 1024)).toFixed(1);
     var ext = (file.name.split('.').pop() || '').toLowerCase();
-    if (!/^(zip|rar|7z)$/.test(ext)) { toast('خاصو يكون ZIP / RAR / 7Z', 'err'); return; }
-    if (file.size > 50 * 1024 * 1024) { toast('الملف كبير: الحد 50MB', 'err'); return; }
+    state.textContent = 'الملف: ' + file.name + ' (' + mb + ' MB) — جاري الرفع…';
+    if (!/^(zip|rar|7z)$/.test(ext)) {
+      state.textContent = '⚠ ' + file.name + ': خاصو يكون ZIP / RAR / 7Z';
+      toast('خاصو يكون ZIP / RAR / 7Z', 'err');
+      return;
+    }
+    if (file.size > 50 * 1024 * 1024) {
+      state.textContent = '⚠ الملف كبير: ' + mb + ' MB (الحد 50MB) — استعمل رابط مباشر';
+      toast('الملف كبير: الحد 50MB', 'err');
+      return;
+    }
     var name = 'pack-file-' + slugify($('#pk-name').value || 'pack') + '-' + Date.now() + '.' + ext;
-    $('#pk-file-state').textContent = 'جاري رفع الملف…';
     try {
       await ensureToken();
       var res = await fetch(BASE + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(name), {
@@ -1079,10 +1101,11 @@ window.PRIME_CONFIG = (function () {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       packFileUrl = BASE + '/storage/v1/object/public/' + BUCKET + '/' + encodeURIComponent(name);
       packFileName = file.name;
-      $('#pk-file-state').textContent = 'تم رفع: ' + file.name;
+      $('#pk-file-url').value = '';
+      state.textContent = '✓ تم رفع: ' + file.name + ' (' + mb + ' MB)';
       toast('تم رفع الملف', 'ok');
     } catch (err) {
-      $('#pk-file-state').textContent = 'فشل الرفع: ' + err.message;
+      state.textContent = '✗ فشل الرفع: ' + err.message;
       toast('ما قدرناش نرفعو الملف', 'err');
     }
   }
@@ -1093,14 +1116,15 @@ window.PRIME_CONFIG = (function () {
     if (!name) { toast('دخل سميّة الباك', 'err'); $('#pk-name').focus(); return; }
     var existing = packEditingId ? packs.filter(function (row) { return row.id === packEditingId; })[0] : null;
     var id = packEditingId || uniquePackId(slugify(name));
+    var directUrl = ($('#pk-file-url') ? $('#pk-file-url').value : '').trim();
     var row = {
       id: id,
       name: name,
       season: $('#pk-season').value.trim() || null,
       description: $('#pk-desc').value.trim() || null,
       image_url: packImage || null,
-      file_url: packFileUrl || null,
-      file_name: packFileName || null,
+      file_url: packFileUrl || directUrl || null,
+      file_name: packFileName || (directUrl ? directUrl.split('/').pop() : null),
       published: $('#pk-published').checked,
       sort_order: existing ? (Number(existing.sort_order) || 0) : 0
     };
@@ -1517,6 +1541,7 @@ window.PRIME_CONFIG = (function () {
   $('#pk-file-clear').addEventListener('click', function () {
     packFileUrl = '';
     packFileName = '';
+    $('#pk-file-url').value = '';
     $('#pk-file-state').textContent = 'ما كاين حتى ملف';
   });
   $('#pk-save').addEventListener('click', savePack);

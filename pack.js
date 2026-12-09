@@ -47,8 +47,13 @@
     else { openGate(run); }
   }
 
-  function packId() {
-    var params = new URLSearchParams(location.search);
+  function directUrl(url) {
+    var value = String(url || '');
+    var drive = /drive\.google\.com\/file\/d\/([^/?#]+)/.exec(value);
+    return drive ? 'https://drive.google.com/uc?export=download&id=' + drive[1] : value;
+  }
+
+  function packId() {    var params = new URLSearchParams(location.search);
     var id = params.get('id');
     if (!id && location.hash) id = location.hash.replace(/^#/, '');
     return id ? decodeURIComponent(id) : '';
@@ -78,7 +83,7 @@
     var dl = document.getElementById('downloadPack');
     if (dl) {
       dl.addEventListener('click', function () {
-        gate.__url = pack.file_url;
+        gate.__url = directUrl(pack.file_url);
         requestDownload();
       });
     }

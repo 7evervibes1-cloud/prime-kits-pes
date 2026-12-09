@@ -424,13 +424,19 @@ function leagueName(key) { return LEAGUE_NAMES[key] || key; }
     '</article>';
   }
 
+  function directUrl(url) {
+    var value = String(url || '');
+    var drive = /drive\.google\.com\/file\/d\/([^/?#]+)/.exec(value);
+    return drive ? 'https://drive.google.com/uc?export=download&id=' + drive[1] : value;
+  }
+
   function manualCard(p) {
     var href = 'pack.html?id=' + encodeURIComponent(p.id);
     var cover = p.image_url
       ? '<a class="pack-link" href="' + href + '"><img class="pack-cover" src="' + esc(p.image_url) + '" alt="" loading="lazy"></a>'
       : '';
     var button = p.file_url
-      ? '<button class="btn primary" type="button" data-file="' + esc(p.file_url) + '">Download pack</button>'
+      ? '<button class="btn primary" type="button" data-file="' + esc(directUrl(p.file_url)) + '">Download pack</button>'
       : '<button class="btn" type="button" disabled>No file yet</button>';
     return '<article class="pack">' + cover +
       '<div class="pack-top"><div><h2><a href="' + href + '">' + esc(p.name) + '</a></h2><p>' + esc(p.season || '') + '</p></div>' +

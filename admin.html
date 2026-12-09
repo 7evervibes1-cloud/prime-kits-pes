@@ -1110,13 +1110,25 @@ window.PRIME_CONFIG = (function () {
     }
   }
 
+  function directDownloadUrl(url) {
+    var value = String(url || '').trim();
+    var drive = /drive\.google\.com\/file\/d\/([^/?#]+)/.exec(value);
+    if (drive) return 'https://drive.google.com/uc?export=download&id=' + drive[1];
+    return value;
+  }
+
   async function savePack() {
     if (!hasPacksTable) { toast('شغّل 006-packs.sql الأول', 'err'); return; }
     var name = $('#pk-name').value.trim();
     if (!name) { toast('دخل سميّة الباك', 'err'); $('#pk-name').focus(); return; }
     var existing = packEditingId ? packs.filter(function (row) { return row.id === packEditingId; })[0] : null;
     var id = packEditingId || uniquePackId(slugify(name));
-    var directUrl = ($('#pk-file-url') ? $('#pk-file-url').value : '').trim();
+    var directUrl = directDownloadUrl($('#pk-file-url') ? $('#pk-file-url').value : '');
+    var derivedName = '';
+    if (!packFileName && directUrl) {
+      var tail = directUrl.split('/').pop().split('?')[0];
+      derivedName = /\.(zip|rar|7z)$/i.test(tail) ? tail : (slugify(name) + '.zip');
+    }
     var row = {
       id: id,
       name: name,
@@ -1124,7 +1136,7 @@ window.PRIME_CONFIG = (function () {
       description: $('#pk-desc').value.trim() || null,
       image_url: packImage || null,
       file_url: packFileUrl || directUrl || null,
-      file_name: packFileName || (directUrl ? directUrl.split('/').pop() : null),
+      file_name: packFileName || derivedName || null,
       published: $('#pk-published').checked,
       sort_order: existing ? (Number(existing.sort_order) || 0) : 0
     };
@@ -1543,6 +1555,16 @@ window.PRIME_CONFIG = (function () {
     packFileName = '';
     $('#pk-file-url').value = '';
     $('#pk-file-state').textContent = 'ما كاين حتى ملف';
+  });
+  $('#pk-file-url').addEventListener('input', function () {
+    var value = this.value.trim();
+    var state = $('#pk-file-state');
+    if (!value) { state.textContent = packFileUrl ? 'ملف مرفوع موجود' : 'ما كاين حتى ملف'; return; }
+    if (/drive\.google\.com\/file\/d\//.test(value)) {
+      state.textContent = '⚠ رابط Drive: غادي يتحول أوتوماتيكي لتحميل مباشر عند الحفظ';
+    } else {
+      state.textContent = 'رابط مباشر';
+    }
   });
   $('#pk-save').addEventListener('click', savePack);
   $('#pk-delete').addEventListener('click', deletePack);

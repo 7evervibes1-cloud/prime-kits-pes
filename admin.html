@@ -206,6 +206,7 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
         <p>أي تعديل كيتكتب دغيا فـ Supabase و كيبان فـ الموقع.</p>
       </div>
       <div class="headline-actions">
+        <button class="btn" id="packsBtn" type="button">الباكات</button>
         <button class="btn" id="vipBtn" type="button">كيتات VIP</button>
         <button class="btn" id="leaguesBtn" type="button">الدوريات</button>
         <button class="btn btn-primary" id="newBtn" type="button">＋ كيت جديد</button>
@@ -351,6 +352,57 @@ dialog.editor::backdrop{background:rgba(2,5,11,.8);backdrop-filter:blur(5px)}
 
 <div class="toasts" id="toasts"></div>
 
+<dialog class="editor" id="packsDialog" aria-labelledby="packsTitle">
+  <div class="editor-head">
+    <h2 id="packsTitle">الباكات (Packs)</h2>
+    <button class="btn btn-sm" type="button" id="closePacks" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="editor-body">
+    <div id="packsList" class="list"></div>
+    <div class="section-title" id="packFormTitle">زيد باك جديد</div>
+    <div class="grid2">
+      <div class="field">
+        <label for="pk-name">الاسم *</label>
+        <input id="pk-name" placeholder="La Liga 2026/27">
+      </div>
+      <div class="field">
+        <label for="pk-season">الموسم</label>
+        <input id="pk-season" placeholder="2026/2027">
+      </div>
+    </div>
+    <div class="field">
+      <label for="pk-desc">الوصف</label>
+      <textarea id="pk-desc" rows="2" placeholder="كل كيتات الدوري فـ ملف واحد…"></textarea>
+    </div>
+    <div class="field">
+      <label>صورة الباك</label>
+      <div class="row-actions">
+        <input id="pk-image" type="file" accept="image/*" hidden>
+        <button class="btn btn-sm" type="button" id="pk-pick">اختيار صورة</button>
+        <button class="btn btn-sm" type="button" id="pk-clear">حذف الصورة</button>
+      </div>
+      <img id="pk-preview" class="vip-preview" alt="" hidden>
+      <p class="hint" id="pk-image-state"></p>
+    </div>
+    <div class="field">
+      <label>ملف التحميل (.zip / .rar / .7z)</label>
+      <div class="row-actions">
+        <input id="pk-file" type="file" accept=".zip,.rar,.7z,application/zip,application/x-rar-compressed,application/x-7z-compressed" hidden>
+        <button class="btn btn-sm" type="button" id="pk-file-pick">اختيار ملف</button>
+        <button class="btn btn-sm" type="button" id="pk-file-clear">حذف الملف</button>
+      </div>
+      <p class="hint" id="pk-file-state">ما كاين حتى ملف</p>
+    </div>
+    <label class="switch-row"><input id="pk-published" type="checkbox" checked> منشور</label>
+    <div class="row-actions" style="margin-top:8px">
+      <button class="btn btn-primary" id="pk-save" type="button">حفظ</button>
+      <button class="btn btn-danger" id="pk-delete" type="button" hidden>حذف</button>
+      <button class="btn" id="pk-new" type="button">＋ جديد</button>
+    </div>
+    <p class="hint" id="packsWarn" hidden>باش تفعّل الباكات، شغّل <b>supabase/006-packs.sql</b> فـ SQL Editor.</p>
+  </div>
+</dialog>
+
 <dialog class="editor" id="vipDialog" aria-labelledby="vipTitle">
   <div class="editor-head">
     <h2 id="vipTitle">كيتات VIP (للبيع)</h2>
@@ -467,9 +519,15 @@ window.PRIME_CONFIG = (function () {
   var kits = [];
   var leagues = [];
   var vipKits = [];
+  var packs = [];
   var vipEditingId = null;
+  var packEditingId = null;
   var vipImage = '';
+  var packImage = '';
+  var packFileUrl = '';
+  var packFileName = '';
   var hasVipTable = true;
+  var hasPacksTable = true;
   var hasLeaguesTable = true;
   var DEFAULT_LEAGUES = [
     { id: 'laliga', name: 'La Liga' },
@@ -895,6 +953,185 @@ window.PRIME_CONFIG = (function () {
     }
   }
 
+  /* ---------- packs ---------- */
+  async function loadPacks() {
+    hasPacksTable = true;
+    try {
+      var rows = await api('/rest/v1/packs?select=*&order=sort_order.asc,created_at.desc');
+      packs = Array.isArray(rows) ? rows : [];
+    } catch (err) {
+      packs = [];
+      hasPacksTable = false;
+    }
+    renderPacksList();
+    var warn = $('#packsWarn');
+    if (warn) warn.hidden = hasPacksTable;
+    var saveBtn = $('#pk-save');
+    if (saveBtn) saveBtn.disabled = !hasPacksTable;
+  }
+
+  function renderPacksList() {
+    var list = $('#packsList');
+    if (!list) return;
+    if (!packs.length) {
+      list.innerHTML = '<p class="hint">ما كاين حتى باك دابا — زيد واحد من الفورم لتحت.</p>';
+      return;
+    }
+    list.innerHTML = packs.map(function (pack) {
+      return '<div class="lg-row">' +
+        (pack.image_url ? '<img class="vip-thumb" src="' + esc(pack.image_url) + '" alt="">' : '') +
+        '<div style="flex:1;min-width:0"><b>' + esc(pack.name) + '</b><small>' + esc(pack.season || '') + (pack.file_url ? ' · ملف' : ' · بلا ملف') + (pack.published ? '' : ' · مخفي') + '</small></div>' +
+        '<button class="btn btn-sm" type="button" data-pk-edit="' + esc(pack.id) + '">تعديل</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function showPackPreview(url) {
+    var img = $('#pk-preview');
+    if (!img) return;
+    if (!url) { img.hidden = true; img.removeAttribute('src'); return; }
+    img.src = url;
+    img.hidden = false;
+  }
+
+  function packsReset() {
+    packEditingId = null;
+    packImage = '';
+    packFileUrl = '';
+    packFileName = '';
+    $('#pk-name').value = '';
+    $('#pk-season').value = '';
+    $('#pk-desc').value = '';
+    $('#pk-published').checked = true;
+    $('#pk-image-state').textContent = '';
+    $('#pk-file-state').textContent = 'ما كاين حتى ملف';
+    $('#pk-delete').hidden = true;
+    $('#packFormTitle').textContent = 'زيد باك جديد';
+    showPackPreview('');
+  }
+
+  function packFill(id) {
+    var pack = packs.filter(function (row) { return row.id === id; })[0];
+    if (!pack) return;
+    packEditingId = pack.id;
+    packImage = pack.image_url || '';
+    packFileUrl = pack.file_url || '';
+    packFileName = pack.file_name || '';
+    $('#pk-name').value = pack.name || '';
+    $('#pk-season').value = pack.season || '';
+    $('#pk-desc').value = pack.description || '';
+    $('#pk-published').checked = pack.published !== false;
+    $('#pk-image-state').textContent = '';
+    $('#pk-file-state').textContent = packFileName || (pack.file_url ? 'ملف موجود' : 'ما كاين حتى ملف');
+    $('#pk-delete').hidden = false;
+    $('#packFormTitle').textContent = 'تعديل: ' + pack.name;
+    showPackPreview(packImage);
+  }
+
+  function uniquePackId(baseId) {
+    var id = baseId;
+    var n = 2;
+    while (packs.some(function (row) { return row.id === id; }) && id !== packEditingId) {
+      id = baseId + '-' + n;
+      n += 1;
+    }
+    return id;
+  }
+
+  async function uploadPackImage(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('خاصها تكون صورة JPG / PNG / WebP', 'err'); return; }
+    if (file.size > 5 * 1024 * 1024) { toast('الصورة كبيرة: الحد 5MB', 'err'); return; }
+    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    var name = 'pack-img-' + slugify($('#pk-name').value || 'pack') + '-' + Date.now() + '.' + ext;
+    $('#pk-image-state').textContent = 'جاري رفع الصورة…';
+    try {
+      await ensureToken();
+      var res = await fetch(BASE + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(name), {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': file.type, 'x-upsert': 'true' },
+        body: file
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      packImage = BASE + '/storage/v1/object/public/' + BUCKET + '/' + encodeURIComponent(name);
+      $('#pk-image-state').textContent = 'تم رفع الصورة';
+      showPackPreview(packImage);
+    } catch (err) {
+      $('#pk-image-state').textContent = 'فشل الرفع: ' + err.message;
+      toast('ما قدرناش نرفعو الصورة', 'err');
+    }
+  }
+
+  async function uploadPackFile(file) {
+    if (!file) return;
+    var ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!/^(zip|rar|7z)$/.test(ext)) { toast('خاصو يكون ZIP / RAR / 7Z', 'err'); return; }
+    if (file.size > 50 * 1024 * 1024) { toast('الملف كبير: الحد 50MB', 'err'); return; }
+    var name = 'pack-file-' + slugify($('#pk-name').value || 'pack') + '-' + Date.now() + '.' + ext;
+    $('#pk-file-state').textContent = 'جاري رفع الملف…';
+    try {
+      await ensureToken();
+      var res = await fetch(BASE + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(name), {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' },
+        body: file
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      packFileUrl = BASE + '/storage/v1/object/public/' + BUCKET + '/' + encodeURIComponent(name);
+      packFileName = file.name;
+      $('#pk-file-state').textContent = 'تم رفع: ' + file.name;
+      toast('تم رفع الملف', 'ok');
+    } catch (err) {
+      $('#pk-file-state').textContent = 'فشل الرفع: ' + err.message;
+      toast('ما قدرناش نرفعو الملف', 'err');
+    }
+  }
+
+  async function savePack() {
+    if (!hasPacksTable) { toast('شغّل 006-packs.sql الأول', 'err'); return; }
+    var name = $('#pk-name').value.trim();
+    if (!name) { toast('دخل سميّة الباك', 'err'); $('#pk-name').focus(); return; }
+    var existing = packEditingId ? packs.filter(function (row) { return row.id === packEditingId; })[0] : null;
+    var id = packEditingId || uniquePackId(slugify(name));
+    var row = {
+      id: id,
+      name: name,
+      season: $('#pk-season').value.trim() || null,
+      description: $('#pk-desc').value.trim() || null,
+      image_url: packImage || null,
+      file_url: packFileUrl || null,
+      file_name: packFileName || null,
+      published: $('#pk-published').checked,
+      sort_order: existing ? (Number(existing.sort_order) || 0) : 0
+    };
+    try {
+      await api('/rest/v1/packs?on_conflict=id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify(row)
+      });
+      await loadPacks();
+      packEditingId = id;
+      packFill(id);
+      toast('تم الحفظ', 'ok');
+    } catch (err) {
+      toast('ما قدرناش نحفظو: ' + err.message, 'err');
+    }
+  }
+
+  async function deletePack() {
+    if (!packEditingId) return;
+    if (!window.confirm('حذف "' + packEditingId + '"؟')) return;
+    try {
+      await api('/rest/v1/packs?id=eq.' + encodeURIComponent(packEditingId), { method: 'DELETE' });
+      packsReset();
+      await loadPacks();
+      toast('تم الحذف', 'ok');
+    } catch (err) {
+      toast('ما قدرناش نحذفو: ' + err.message, 'err');
+    }
+  }
+
   /* ---------- render ---------- */
   function render() {
     var q = $('#search').value.trim().toLowerCase();
@@ -1225,6 +1462,7 @@ window.PRIME_CONFIG = (function () {
       await detectDownloadColumns();
       await loadLeagues();
       await loadVipKits();
+      await loadPacks();
       setConn(true);
       toast('مرحبا ' + (session.email || ''), 'ok');
     } catch (err) {
@@ -1256,6 +1494,37 @@ window.PRIME_CONFIG = (function () {
   $('#vipList').addEventListener('click', function (event) {
     var btn = event.target.closest('[data-vipedit]');
     if (btn) vipFill(btn.getAttribute('data-vipedit'));
+  });
+  $('#packsBtn').addEventListener('click', async function () {
+    await loadPacks();
+    packsReset();
+    var dialogEl = $('#packsDialog');
+    if (dialogEl && typeof dialogEl.showModal === 'function') dialogEl.showModal();
+  });
+  $('#closePacks').addEventListener('click', function () {
+    var dialogEl = $('#packsDialog');
+    if (dialogEl && dialogEl.open) dialogEl.close();
+  });
+  $('#pk-pick').addEventListener('click', function () { $('#pk-image').click(); });
+  $('#pk-image').addEventListener('change', function () {
+    if (this.files && this.files[0]) uploadPackImage(this.files[0]);
+  });
+  $('#pk-clear').addEventListener('click', function () { packImage = ''; showPackPreview(''); });
+  $('#pk-file-pick').addEventListener('click', function () { $('#pk-file').click(); });
+  $('#pk-file').addEventListener('change', function () {
+    if (this.files && this.files[0]) uploadPackFile(this.files[0]);
+  });
+  $('#pk-file-clear').addEventListener('click', function () {
+    packFileUrl = '';
+    packFileName = '';
+    $('#pk-file-state').textContent = 'ما كاين حتى ملف';
+  });
+  $('#pk-save').addEventListener('click', savePack);
+  $('#pk-delete').addEventListener('click', deletePack);
+  $('#pk-new').addEventListener('click', packsReset);
+  $('#packsList').addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-pk-edit]');
+    if (btn) packFill(btn.getAttribute('data-pk-edit'));
   });
   $('#leaguesBtn').addEventListener('click', async function () {
     try { await loadLeagues(); } catch (err) { /* handled inside */ }
@@ -1358,6 +1627,7 @@ window.PRIME_CONFIG = (function () {
       .then(function () { return detectDownloadColumns(); })
       .then(function () { return loadLeagues(); })
       .then(function () { return loadVipKits(); })
+      .then(function () { return loadPacks(); })
       .catch(function (err) {
         toast(err.message, 'err');
         setConn(false);

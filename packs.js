@@ -302,6 +302,7 @@ function leagueName(key) { return LEAGUE_NAMES[key] || key; }
   try { gateUnlocked = localStorage.getItem(GATE_KEY) === '1'; } catch (e) { gateUnlocked = false; }
 
   var KITS = [];
+  var PACKS = [];
   var LEAGUES = [];
   var pending = null;
 
@@ -423,7 +424,26 @@ function leagueName(key) { return LEAGUE_NAMES[key] || key; }
     '</article>';
   }
 
+  function manualCard(p) {
+    var cover = p.image_url ? '<img class="pack-cover" src="' + esc(p.image_url) + '" alt="" loading="lazy">' : '';
+    var button = p.file_url
+      ? '<button class="btn primary" type="button" data-file="' + esc(p.file_url) + '">Download pack</button>'
+      : '<button class="btn" type="button" disabled>No file yet</button>';
+    return '<article class="pack">' + cover +
+      '<div class="pack-top"><div><h2>' + esc(p.name) + '</h2><p>' + esc(p.season || '') + '</p></div>' +
+      '<span class="tag">FULL PACK</span></div>' +
+      (p.description ? '<p class="pack-desc">' + esc(p.description) + '</p>' : '') +
+      button +
+    '</article>';
+  }
+
+  function renderManualPacks() {
+    grid.innerHTML = PACKS.map(manualCard).join('');
+    statusEl.textContent = PACKS.length + ' pack' + (PACKS.length === 1 ? '' : 's');
+  }
+
   function render() {
+    if (PACKS.length) { renderManualPacks(); return; }
     if (!KITS.length) {
       statusEl.textContent = 'No published kits yet.';
       grid.innerHTML = '';
@@ -447,6 +467,12 @@ function leagueName(key) { return LEAGUE_NAMES[key] || key; }
   }
 
   grid.addEventListener('click', function (event) {
+    var fileBtn = event.target.closest('[data-file]');
+    if (fileBtn) {
+      var fileUrl = fileBtn.getAttribute('data-file');
+      requestPack(function () { window.open(fileUrl, '_blank', 'noopener'); });
+      return;
+    }
     var btn = event.target.closest('[data-pack]');
     if (!btn) return;
     var key = btn.getAttribute('data-pack');
@@ -485,12 +511,18 @@ function leagueName(key) { return LEAGUE_NAMES[key] || key; }
     try {
       var results = await Promise.all([
         fetch(base() + '/rest/v1/kits?select=*&published=eq.true&order=created_at.desc', { headers: headers(), cache: 'no-store' }),
-        fetch(base() + '/rest/v1/leagues?select=*&order=sort_order.asc,name.asc', { headers: headers(), cache: 'no-store' }).catch(function () { return null; })
+        fetch(base() + '/rest/v1/leagues?select=*&order=sort_order.asc,name.asc', { headers: headers(), cache: 'no-store' }).catch(function () { return null; }),
+        fetch(base() + '/rest/v1/packs?select=*&published=eq.true&order=sort_order.asc,created_at.desc', { headers: headers(), cache: 'no-store' }).catch(function () { return null; })
       ]);
       var kitsRes = results[0];
       var leaguesRes = results[1];
+      var packsRes = results[2];
       var rows = kitsRes.ok ? await kitsRes.json() : [];
       KITS = (Array.isArray(rows) ? rows : []).map(normalize);
+      if (packsRes && packsRes.ok) {
+        var prows = await packsRes.json();
+        PACKS = Array.isArray(prows) ? prows : [];
+      }
       if (leaguesRes && leaguesRes.ok) {
         var lrows = await leaguesRes.json();
         LEAGUES = Array.isArray(lrows) ? lrows : [];
